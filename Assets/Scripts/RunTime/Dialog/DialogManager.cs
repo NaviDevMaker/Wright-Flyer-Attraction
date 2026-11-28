@@ -1,0 +1,101 @@
+using Cysharp.Threading.Tasks;
+using UnityEngine;
+using TMPro;
+namespace WrightFliyer.OutoGame.Dialog
+{
+    /// <summary>
+    /// DialogAppearの管理と呼び出しを行うマネージャークラス
+    /// </summary>
+    public class DialogManager : SingletonMonoBehaviour<DialogManager>
+    {
+        [SerializeField] Canvas _dialogCanvas;
+
+        [SerializeField] GameObject _dialogUIs;
+        [SerializeField] TMP_Text _dialogText;
+        [SerializeField] TMP_Text _nameText;
+        /// <summary>
+        /// 現在アクティブなDialogAppear
+        /// </summary>
+        DialogAppear CurrentDialogAppear;
+        protected override void Awake()
+        {
+            base.Awake();
+            if (instance != this)
+            {
+                if (_dialogCanvas != null)
+                {
+                    Destroy(_dialogCanvas.gameObject);
+                }
+                return;
+            }
+
+            if (_dialogCanvas == null) throw new System.Exception("The canvas does't exist!!");
+            DontDestroyOnLoad(_dialogCanvas.gameObject);
+        }
+        /// <summary>
+        /// DialogAppearのShowメソッドを呼び出す。ダイアログ終了まで待機する。
+        /// </summary>
+        public async UniTask ShowDialog(DialogStep step, bool isAuto = false)
+        {
+            if (CurrentDialogAppear == null)
+            {
+                SetupDialogAppearInScene();
+            }
+
+            if (CurrentDialogAppear != null)
+            {
+                await CurrentDialogAppear.ShowAsync(step, isAuto);
+            }
+            else
+            {
+                Debug.LogWarning("DialogAppearが見つかりませんでした。");
+            }
+        }
+
+        public int GetDialogStepCount()
+        {
+            if (CurrentDialogAppear == null)
+            {
+                SetupDialogAppearInScene();
+            }
+
+            if (CurrentDialogAppear == null)
+            {
+                return 0;
+            }
+
+            return CurrentDialogAppear.DialogDataCount;
+        }
+
+        /// <summary>
+        /// DialogAppearのHideメソッドを呼び出す
+        /// </summary>
+        public void HideDialog()
+        {
+            if (CurrentDialogAppear != null)
+            {
+                CurrentDialogAppear.Hide();
+            }
+            else
+            {
+                Debug.LogWarning("DialogAppearが見つかりませんでした。");
+            }
+        }
+
+        /// <summary>
+        /// シーン内のDialogAppearを取得してcurrentDialogAppearにセットする
+        /// （シーン遷移時などで呼び出してください）
+        /// </summary>
+        public void SetupDialogAppearInScene()
+        {
+            CurrentDialogAppear = GameObject.FindAnyObjectByType<DialogAppear>();
+            if (CurrentDialogAppear == null)
+            {
+                Debug.LogWarning("シーン内にDialogAppearがありません。");
+                return;
+            }
+            CurrentDialogAppear.Initialize(ref _dialogUIs,ref _dialogText,ref _nameText);
+            HideDialog();
+        }
+    }
+}

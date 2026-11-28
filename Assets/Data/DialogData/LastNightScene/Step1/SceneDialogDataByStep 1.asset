@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ec437e06585c234fbd0539c870e9e80, type: 3}
+  m_Name: SceneDialogDataByStep 1
+  m_EditorClassIdentifier: Assembly-CSharp::SceneDialogDataByStep
+  dialogDataList:
+  - {fileID: 11400000, guid: 3dc7886e60494cc4791b99c14aa45066, type: 2}
+  - {fileID: 11400000, guid: cb3451abd1ec0e743928adb22d8ea8e6, type: 2}
+  step: 1
