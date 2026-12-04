@@ -80,6 +80,8 @@ namespace WrightFliyer.OutoGame.SceneSettting
                 return;
             }
 
+            RemoveExtraAudioListeners(scene);
+
             if (XRSession.IsSessionScene(scene))
             {
                 return;
@@ -87,6 +89,31 @@ namespace WrightFliyer.OutoGame.SceneSettting
 
             SetupManagers();
             PrepareActiveScene(scene);
+        }
+
+        void RemoveExtraAudioListeners(Scene scene)
+        {
+            Camera[] cameras = FindObjectsByType<Camera>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            for (int i = 0; i < cameras.Length; i++)
+            {
+                Camera camera = cameras[i];
+                if (camera == null)
+                {
+                    continue;
+                }
+
+                if (camera.CompareTag("MainCamera"))
+                {
+                    continue;
+                }
+
+                if (!camera.TryGetComponent(out AudioListener listener))
+                {
+                    continue;
+                }
+
+                Destroy(listener);
+            }
         }
 
         void PrepareActiveScene(Scene scene)

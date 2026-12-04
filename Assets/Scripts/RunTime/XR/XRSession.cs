@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.XR;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation;
 
 public static class XRSession
@@ -11,6 +12,7 @@ public static class XRSession
     public const string SimulatorSceneName = "XRSimulatorScene";
 
     static readonly List<Action> _ready = new();
+    static readonly List<InputDevice> _headDevices = new();
     static bool _originLoading;
     static bool _simulatorLoading;
 
@@ -29,7 +31,7 @@ public static class XRSession
     public static void WhenReady(Action ready)
     {
         EnsureLoaded();
-        if (BothLoaded())
+        if (IsSessionReady())
         {
             RemoveOutsiders();
             EnsureFallRescue();
@@ -65,10 +67,17 @@ public static class XRSession
 
         EnsureFallRescue();
 
-        if (!IsLoaded(SimulatorSceneName))
+        if (ShouldLoadSimulator())
         {
-            Request(SimulatorSceneName, ref _simulatorLoading);
+            if (!IsLoaded(SimulatorSceneName))
+            {
+                Request(SimulatorSceneName, ref _simulatorLoading);
+            }
+
+            return;
         }
+
+        TryFinish();
     }
 
     static void DestroyOutsiderOrigins()
@@ -133,7 +142,7 @@ public static class XRSession
 
     static void TryFinish()
     {
-        if (!BothLoaded())
+        if (!IsSessionReady())
         {
             return;
         }
@@ -153,9 +162,44 @@ public static class XRSession
         }
     }
 
-    static bool BothLoaded()
+    static bool ShouldLoadSimulator()
     {
-        return IsLoaded(OriginSceneName) && IsLoaded(SimulatorSceneName);
+        return !IsRealDeviceConnected();
+    }
+
+    static bool IsRealDeviceConnected()
+    {
+        if (XRSettings.isDeviceActive)
+        {
+            return true;
+        }
+
+        _headDevices.Clear();
+        InputDevices.GetDevicesWithCharacteristics(InputDeviceCharacteristics.HeadMounted, _headDevices);
+        for (int i = 0; i < _headDevices.Count; i++)
+        {
+            if (_headDevices[i].isValid)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    static bool IsSessionReady()
+    {
+        if (!IsLoaded(OriginSceneName))
+        {
+            return false;
+        }
+
+        if (!ShouldLoadSimulator())
+        {
+            return true;
+        }
+
+        return IsLoaded(SimulatorSceneName);
     }
 
     static bool IsLoaded(string sceneName)
@@ -174,23 +218,26 @@ public static class XRSession
 
         var simulators = UnityEngine.Object.FindObjectsByType<XRInteractionSimulator>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         XRInteractionSimulator keeper = null;
-        for (int i = 0; i < simulators.Length; i++)
+        if (ShouldLoadSimulator())
         {
-            if (simulators[i] != null && simulators[i].gameObject.scene.name == SimulatorSceneName)
+            for (int i = 0; i < simulators.Length; i++)
             {
-                keeper = simulators[i];
-                break;
+                if (simulators[i] != null && simulators[i].gameObject.scene.name == SimulatorSceneName)
+                {
+                    keeper = simulators[i];
+                    break;
+                }
             }
-        }
 
-        if (keeper == null && simulators.Length > 0)
-        {
-            keeper = simulators[0];
-            var simulatorScene = SceneManager.GetSceneByName(SimulatorSceneName);
-            if (keeper != null && simulatorScene.IsValid() && simulatorScene.isLoaded)
+            if (keeper == null && simulators.Length > 0)
             {
-                keeper.transform.SetParent(null);
-                SceneManager.MoveGameObjectToScene(keeper.gameObject, simulatorScene);
+                keeper = simulators[0];
+                var simulatorScene = SceneManager.GetSceneByName(SimulatorSceneName);
+                if (keeper != null && simulatorScene.IsValid() && simulatorScene.isLoaded)
+                {
+                    keeper.transform.SetParent(null);
+                    SceneManager.MoveGameObjectToScene(keeper.gameObject, simulatorScene);
+                }
             }
         }
 
