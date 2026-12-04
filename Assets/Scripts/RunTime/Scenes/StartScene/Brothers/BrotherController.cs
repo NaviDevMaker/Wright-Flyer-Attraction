@@ -10,11 +10,9 @@ public class BrotherController : ContolleBase<BrotherController>
     [SerializeField] private float _walkDuration = 2f;
     [SerializeField] private string _walkParameter = "IsWalking";
 
-    private WalkState _walkState;
     private MoveToPlayerState _moveToPlayerState;
     private ConversationState _conversationState;
 
-    public WalkState WalkState => _walkState;
     public ConversationState ConversationState => _conversationState;
     public Transform Target
     {
@@ -44,7 +42,6 @@ public class BrotherController : ContolleBase<BrotherController>
     private void Awake()
     {
         base.Awake();
-        _walkState = new WalkState(this);
         _moveToPlayerState = new MoveToPlayerState(this);
         _conversationState = new ConversationState(this);
     }

@@ -2,6 +2,7 @@ using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Locomotion.Gravity;
 
+[DisallowMultipleComponent]
 public class FallRescue : MonoBehaviour
 {
     [SerializeField] float _aboveHead = 100f;
@@ -24,7 +25,7 @@ public class FallRescue : MonoBehaviour
         Transform head = _origin != null && _origin.Camera != null ? _origin.Camera.transform : transform;
         Vector3 start = head.position + Vector3.up * _aboveHead;
         float distance = _aboveHead + 5f;
-        int count = Physics.Raycast(
+        int count = Physics.RaycastNonAlloc(
             start,
             Vector3.down,
             _hits,

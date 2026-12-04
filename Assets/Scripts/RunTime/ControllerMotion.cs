@@ -95,7 +95,7 @@ public class ControllerMotion
             Vector3 toStop = stopPoint - self.position;
             toStop.y = 0f;
             float remaining = toStop.magnitude;
-            FaceHorizontal(self, player.position);
+            FaceHorizontal(self, stopPoint);
             if (remaining <= 0.01f || moveSpeed <= 0f)
             {
                 PlaceOnGround(self, stopPoint);

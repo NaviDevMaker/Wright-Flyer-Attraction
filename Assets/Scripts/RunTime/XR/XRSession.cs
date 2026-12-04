@@ -32,6 +32,7 @@ public static class XRSession
         if (BothLoaded())
         {
             RemoveOutsiders();
+            EnsureFallRescue();
             ready?.Invoke();
             return;
         }
@@ -61,6 +62,8 @@ public static class XRSession
             Request(OriginSceneName, ref _originLoading);
             return;
         }
+
+        EnsureFallRescue();
 
         if (!IsLoaded(SimulatorSceneName))
         {
@@ -136,6 +139,7 @@ public static class XRSession
         }
 
         RemoveOutsiders();
+        EnsureFallRescue();
         if (_ready.Count == 0)
         {
             return;
@@ -205,6 +209,27 @@ public static class XRSession
         {
             keeper.gameObject.SetActive(true);
         }
+    }
+
+    static void EnsureFallRescue()
+    {
+        if (XROriginProvider.instance == null)
+        {
+            return;
+        }
+
+        XROrigin origin = XROriginProvider.instance.Origin;
+        if (origin == null)
+        {
+            return;
+        }
+
+        if (origin.TryGetComponent<FallRescue>(out _))
+        {
+            return;
+        }
+
+        origin.gameObject.AddComponent<FallRescue>();
     }
 
     static void RemoveIfOutside(Component component, string sceneName)
