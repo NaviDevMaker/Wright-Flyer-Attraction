@@ -41,6 +41,10 @@ public class XROriginSetup : SingletonMonoBehaviour<XROriginSetup>
     [SerializeField]
     List<XROriginScenePosition> _scenePositions = new();
 
+    [SerializeField] bool _loadSimulator = true;
+
+    public bool LoadSimulator => _loadSimulator;
+
 #if UNITY_EDITOR
     const string SceneDirectory = "Assets/Scenes/WrightFlyerScene";
     static bool _isApplyingOriginPositions;

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.XR;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation;
 
 public static class XRSession
@@ -12,7 +11,6 @@ public static class XRSession
     public const string SimulatorSceneName = "XRSimulatorScene";
 
     static readonly List<Action> _ready = new();
-    static readonly List<InputDevice> _headDevices = new();
     static bool _originLoading;
     static bool _simulatorLoading;
 
@@ -164,27 +162,7 @@ public static class XRSession
 
     static bool ShouldLoadSimulator()
     {
-        return !IsRealDeviceConnected();
-    }
-
-    static bool IsRealDeviceConnected()
-    {
-        if (XRSettings.isDeviceActive)
-        {
-            return true;
-        }
-
-        _headDevices.Clear();
-        InputDevices.GetDevicesWithCharacteristics(InputDeviceCharacteristics.HeadMounted, _headDevices);
-        for (int i = 0; i < _headDevices.Count; i++)
-        {
-            if (_headDevices[i].isValid)
-            {
-                return true;
-            }
-        }
-
-        return false;
+        return XROriginSetup.instance != null && XROriginSetup.instance.LoadSimulator;
     }
 
     static bool IsSessionReady()
