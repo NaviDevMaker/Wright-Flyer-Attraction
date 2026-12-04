@@ -8,8 +8,7 @@ public class BrotherController : ContolleBase<BrotherController>
     [SerializeField] private float _rotateDuration = 0.5f;
     [field:SerializeField] public float _targetOffset = 1.5f;
     [SerializeField] private float _walkDuration = 2f;
-    [SerializeField] private string _walkStateName = "Walk";
-    [SerializeField] private string _idleStateName = "Idle";
+    [SerializeField] private string _walkParameter = "IsWalking";
 
     private WalkState _walkState;
     private MoveToPlayerState _moveToPlayerState;
@@ -17,7 +16,26 @@ public class BrotherController : ContolleBase<BrotherController>
 
     public WalkState WalkState => _walkState;
     public ConversationState ConversationState => _conversationState;
-    public Transform Target => _target;
+    public Transform Target
+    {
+        get
+        {
+            if (_target != null)
+            {
+                return _target;
+            }
+
+            var origin = XROriginProvider.instance != null ? XROriginProvider.instance.Origin : null;
+            if (origin != null && origin.Camera != null)
+            {
+                return origin.Camera.transform;
+            }
+
+            return null;
+        }
+    }
+
+
     public float ArriveDistance => _arriveDistance;
     public float MoveSpeed => _moveSpeed;
     public float RotateDuration => _rotateDuration;
@@ -44,7 +62,7 @@ public class BrotherController : ContolleBase<BrotherController>
         }
 
         _animator.speed = 1f;
-        _animator.Play(_walkStateName);
+        _animator.SetBool(_walkParameter, true);
     }
 
     public void StopWalk()
@@ -54,6 +72,6 @@ public class BrotherController : ContolleBase<BrotherController>
             return;
         }
 
-        _animator.Play(_idleStateName);
+        _animator.SetBool(_walkParameter, false);
     }
 }

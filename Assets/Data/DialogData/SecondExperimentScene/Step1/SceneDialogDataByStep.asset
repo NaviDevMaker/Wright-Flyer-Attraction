@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SceneDialogDataByStep
   dialogDataList:
   - {fileID: 11400000, guid: 1a355cb346d87e44ca34857705f5f699, type: 2}
-  step: 0
+  step: 1

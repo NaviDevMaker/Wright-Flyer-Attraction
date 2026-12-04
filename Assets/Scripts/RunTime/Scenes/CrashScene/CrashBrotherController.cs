@@ -1,5 +1,4 @@
 using System;
-using Unity.XR.CoreUtils;
 using UnityEngine;
 
 public class CrashBrotherController : ContolleBase<CrashBrotherController>
@@ -16,7 +15,26 @@ public class CrashBrotherController : ContolleBase<CrashBrotherController>
 
     public float MoveSpeed => _moveSpeed;
     public float EscapeNormalizedPos => _escapeNormalizedPos;
-    public Transform Player => _player;
+    public Transform Player
+    {
+        get
+        {
+            if (_player != null)
+            {
+                return _player;
+            }
+
+            var origin = XROriginProvider.instance != null ? XROriginProvider.instance.Origin : null;
+            var camera = origin != null ? origin.Camera : null;
+            if (camera == null)
+            {
+                return null;
+            }
+
+            _player = camera.transform;
+            return _player;
+        }
+    }
     public float PlayerFrontOffset => _playerFrontOffset;
     public IdleState IdleState => _idleState;
     public EscapeState EscapeState => _escapeState;
@@ -25,13 +43,6 @@ public class CrashBrotherController : ContolleBase<CrashBrotherController>
     protected override void Awake()
     {
         base.Awake();
-        XROrigin origin = XROriginProvider.instance.Origin;
-        _player = origin != null ? origin.transform : null;
-        if (_player == null)
-        {
-            Debug.LogWarning("[CrashBrotherController] Playerが見つかりません。", this);
-        }
-
         _idleState = new IdleState(this);
         _escapeState = new EscapeState(this);
         _crashConversationState = new CrashConversationState(this);

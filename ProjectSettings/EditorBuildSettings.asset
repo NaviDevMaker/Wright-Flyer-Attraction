@@ -21,8 +21,23 @@ EditorBuildSettings:
     path: Assets/Scenes/WrightFlyerScene/LastNightScene.unity
     guid: 253a281fc8b3f02409e445e98a088afe
   - enabled: 1
+    path: Assets/Scenes/WrightFlyerScene/LastFlightScene.unity
+    guid: 9d26ce9e5165ec94e8762a354ea96c0f
+  - enabled: 1
+    path: Assets/Scenes/WrightFlyerScene/SecondExperimentScene.unity
+    guid: 2f66839e5dd131542a67cd455d9d7d5b
+  - enabled: 1
+    path: Assets/Scenes/WrightFlyerScene/SucessScene1.unity
+    guid: f0abd22f22a47d148a9170da252d4b51
+  - enabled: 1
     path: Assets/Scenes/WrightFlyerScene/FirstExperimentScene.unity
     guid: 9183e45cd7d9fc343a6b4c64dd99523f
+  - enabled: 1
+    path: Assets/Scenes/XRSession/XROriginScene.unity
+    guid: a7c3e1b24d6f4a0e9c5b8d2f1a6e4c30
+  - enabled: 1
+    path: Assets/Scenes/XRSession/XRSimulatorScene.unity
+    guid: b8d4f2c35e7a4b1f0d6c9e3a2b7f5d41
   m_configObjects:
     Unity.XR.Oculus.Settings: {fileID: 11400000, guid: bfa1182bd221b4ca89619141f66f1260, type: 2}
     Unity.XR.WindowsMR.Settings: {fileID: 11400000, guid: dc5a169419fa04987b057f65238cf3ba, type: 2}

@@ -4,20 +4,14 @@ using UnityEngine.XR.Interaction.Toolkit;
 
 public class SampleGrider : PointBase
 {
-    const float ArriveDistance = 0.01f;
-
     [SerializeField] GameObject _targetObj;
     [SerializeField] GameObject _verticalStabilizer;
     [SerializeField] GriderBehaviour _griderBehaviour = new();
-    [SerializeField] GriderBehaviour _stabilizerBehaviour = new();
+    [SerializeField] RaisedPart _stabilizer = new();
+    [SerializeField] CreateEffect _createEffect = new();
     [SerializeField] ShakeDecter _shakeDecter = new();
-    [SerializeField, Min(0f)] float _raiseAmount = 1f;
-    [SerializeField, Min(0f)] float _returnSpeed = 0.4f;
 
-    Collider[] _colliders;
-    Vector3 _stabilizerInitialPosition;
-    bool _waitingSelect;
-    UniTaskCompletionSource _selected;
+    readonly PointSelection _point = new();
 
     public GameObject TargetObj => _targetObj;
     public GameObject VerticalStabilizer => _verticalStabilizer;
@@ -31,40 +25,31 @@ public class SampleGrider : PointBase
         }
 
         base.Awake();
-        _colliders = GetComponents<Collider>();
+        _point.Bind(gameObject);
         _griderBehaviour.Hide(_targetObj, gameObject);
         PrepareStabilizer();
-        var origin = XROriginProvider.instance.Origin;
-        _shakeDecter.Bind(origin != null ? origin.transform : null);
-        SetPointReactive(false);
+        _point.SetReactive(this, false);
     }
 
     public async UniTask StartBuildAction()
     {
         await _griderBehaviour.AppearAsync(_targetObj, gameObject, destroyCancellationToken);
-        SetPointReactive(true);
         await WaitForPointAsync();
-        SetPointReactive(false);
         await SetStablizer();
+        await PlayCreateEffect();
     }
 
     protected override void OnSelectEntered(SelectEnterEventArgs args)
     {
         base.OnSelectEntered(args);
-        if (!_waitingSelect)
-        {
-            return;
-        }
-
-        _waitingSelect = false;
-        _selected?.TrySetResult();
+        _point.OnSelected();
     }
 
     async UniTask WaitForPointAsync()
     {
-        _selected = new UniTaskCompletionSource();
-        _waitingSelect = true;
-        await _selected.Task.AttachExternalCancellation(destroyCancellationToken);
+        _point.SetReactive(this, true);
+        await _point.WaitAsync(destroyCancellationToken);
+        _point.SetReactive(this, false);
     }
 
     void PrepareStabilizer()
@@ -75,11 +60,7 @@ public class SampleGrider : PointBase
             return;
         }
 
-        _stabilizerInitialPosition = _verticalStabilizer.transform.position;
-        Vector3 raised = _stabilizerInitialPosition;
-        raised.y += _raiseAmount;
-        _verticalStabilizer.transform.position = raised;
-        _stabilizerBehaviour.Hide(_verticalStabilizer, gameObject);
+        _stabilizer.HideRaised(_verticalStabilizer, gameObject);
     }
 
     async UniTask SetStablizer()
@@ -90,39 +71,24 @@ public class SampleGrider : PointBase
             return;
         }
 
-        await _stabilizerBehaviour.AppearAsync(_verticalStabilizer, gameObject, destroyCancellationToken);
+        await _stabilizer.AppearAsync(_verticalStabilizer, gameObject, destroyCancellationToken);
+        BindShakeTarget();
         _shakeDecter.Capture();
-        Transform stabilizer = _verticalStabilizer.transform;
-        while (Vector3.Distance(stabilizer.position, _stabilizerInitialPosition) > ArriveDistance)
-        {
-            if (_shakeDecter.IsOverShakeSpeed())
-            {
-                stabilizer.position = Vector3.MoveTowards(
-                    stabilizer.position,
-                    _stabilizerInitialPosition,
-                    _returnSpeed * Time.deltaTime);
-            }
-
-            await UniTask.Yield(PlayerLoopTiming.Update, destroyCancellationToken);
-        }
-
-        stabilizer.position = _stabilizerInitialPosition;
+        await _stabilizer.MoveToInitialYAsync(
+            _verticalStabilizer.transform,
+            () => _shakeDecter.IsOverShakeSpeed(),
+            destroyCancellationToken);
     }
 
-    void SetPointReactive(bool isReactive)
+    void BindShakeTarget()
     {
-        enabled = isReactive;
-        if (_colliders == null)
-        {
-            return;
-        }
+        var origin = XROriginProvider.instance != null ? XROriginProvider.instance.Origin : null;
+        _shakeDecter.Bind(origin != null ? origin.transform : null);
+    }
 
-        for (int i = 0; i < _colliders.Length; i++)
-        {
-            if (_colliders[i] != null)
-            {
-                _colliders[i].enabled = isReactive;
-            }
-        }
+    UniTask PlayCreateEffect()
+    {
+        Vector3 position = _targetObj != null ? _targetObj.transform.position : transform.position;
+        return _createEffect.PlayAsync(position, GetInstanceID(), this);
     }
 }

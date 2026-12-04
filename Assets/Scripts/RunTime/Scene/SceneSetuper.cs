@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Simulation;
@@ -21,7 +22,10 @@ namespace WrightFliyer.OutoGame.SceneSettting
         [SerializeField]
         private EventManager eventManager;
 
-        bool _isLoadedFirst = true;
+        string _lastPlacedScene;
+        int _lastPlacedFrame = -1;
+        int _placementVersion;
+
         /// <summary>
         /// サブクラスや機能追加のためにprotected virtual設計
         /// </summary>
@@ -43,8 +47,7 @@ namespace WrightFliyer.OutoGame.SceneSettting
                 return;
             }
 
-            SetupFadeCamera(SceneManager.GetActiveScene());
-            RestartXRInteractionSimulator();
+            PrepareActiveScene(SceneManager.GetActiveScene());
         }
 
         /// <summary>
@@ -77,23 +80,67 @@ namespace WrightFliyer.OutoGame.SceneSettting
                 return;
             }
 
+            if (XRSession.IsSessionScene(scene))
+            {
+                return;
+            }
+
             SetupManagers();
-            SetupFadeCamera(scene);
+            PrepareActiveScene(scene);
+        }
+
+        void PrepareActiveScene(Scene scene)
+        {
+            XRSession.WhenReady(() =>
+            {
+                if (instance != this || !scene.IsValid() || !scene.isLoaded)
+                {
+                    return;
+                }
+
+                SetupFadeCamera();
+                RestartSimulatorThenPlace(scene);
+            });
+        }
+
+        void RestartSimulatorThenPlace(Scene scene)
+        {
+            var version = ++_placementVersion;
             RestartXRInteractionSimulator();
+            PlaceAfterSimulator(scene, version).Forget();
+        }
+
+        async UniTaskVoid PlaceAfterSimulator(Scene scene, int version)
+        {
+            await UniTask.Yield(PlayerLoopTiming.LastPostLateUpdate);
+            if (instance != this || version != _placementVersion)
+            {
+                return;
+            }
+
+            PlaceScene(scene);
+        }
+
+        void PlaceScene(Scene scene)
+        {
+            if (_lastPlacedScene == scene.name && _lastPlacedFrame == Time.frameCount)
+            {
+                return;
+            }
+
             if (XROriginSetup.instance == null)
             {
                 Debug.LogWarning("[SceneSetuper] XROriginSetupがありません。");
-            }
-            else
-            {
-                XROriginSetup.instance.Place(scene.name);
-            }
-            if(_isLoadedFirst)
-            {
-                _isLoadedFirst = false;
                 return;
             }
-            //DeleteXROrigin();
+
+            if (!XROriginSetup.instance.Place(scene.name))
+            {
+                return;
+            }
+
+            _lastPlacedScene = scene.name;
+            _lastPlacedFrame = Time.frameCount;
         }
 
         /// <summary>
@@ -111,7 +158,7 @@ namespace WrightFliyer.OutoGame.SceneSettting
             }
         }
 
-        protected virtual void SetupFadeCamera(Scene scene)
+        protected virtual void SetupFadeCamera()
         {
             if (Fade.instance == null)
             {
@@ -119,53 +166,27 @@ namespace WrightFliyer.OutoGame.SceneSettting
                 return;
             }
 
-            Camera sceneCamera = null;
-            foreach (var root in scene.GetRootGameObjects())
+            var origin = XROriginProvider.instance.Origin;
+            if (origin == null || origin.Camera == null)
             {
-                foreach (var camera in root.GetComponentsInChildren<Camera>(true))
-                {
-                    if (!camera.CompareTag("MainCamera"))
-                    {
-                        continue;
-                    }
-
-                    sceneCamera = camera;
-                    break;
-                }
-
-                if (sceneCamera != null)
-                {
-                    break;
-                }
-            }
-
-            if (sceneCamera == null)
-            {
-                Debug.LogWarning("[SceneSetuper] MainCameraタグのカメラがシーン内に見つかりません。");
+                Debug.LogWarning("[SceneSetuper] XR Originのカメラが見つかりません。");
                 return;
             }
 
-            Fade.instance.SetCamera(sceneCamera);
-        }
-
-        void DeleteXROrigin()
-        {
-            var origin = XROriginProvider.instance.Origin;
-            if (origin != null)
-            {
-                Destroy(origin.gameObject);
-            }
+            Fade.instance.SetCamera(origin.Camera);
         }
 
         void RestartXRInteractionSimulator()
         {
-            var simulators = FindObjectsByType<XRInteractionSimulator>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
-            foreach (var simulator in simulators)
+            var simulator = XRInteractionSimulator.instance;
+            if (simulator == null)
             {
-                var simulatorObject = simulator.gameObject;
-                simulatorObject.SetActive(false);
-                simulatorObject.SetActive(true);
+                return;
             }
+
+            var simulatorObject = simulator.gameObject;
+            simulatorObject.SetActive(false);
+            simulatorObject.SetActive(true);
         }
 
         protected virtual void SetUpEventManager()

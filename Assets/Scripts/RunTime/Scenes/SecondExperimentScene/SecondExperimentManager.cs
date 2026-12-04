@@ -92,6 +92,7 @@ public class SecondExperimentManager : MonoBehaviour
 
         if (_meter != null)
         {
+            SetupMeter();
             _meter.StartMeter();
         }
     }

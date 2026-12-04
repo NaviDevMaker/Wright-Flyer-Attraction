@@ -15,4 +15,4 @@ MonoBehaviour:
   dialogDataList:
   - {fileID: 11400000, guid: b2d575a722049a64093f25fd084baa3a, type: 2}
   - {fileID: 11400000, guid: 8fc7403148f1ae140b69a77389a42483, type: 2}
-  step: 2
+  step: 4

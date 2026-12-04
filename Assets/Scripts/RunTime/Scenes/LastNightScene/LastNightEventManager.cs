@@ -5,17 +5,17 @@ using WrightFliyer.OutoGame.Dialog;
 
 public class LastNightEventManager : MonoBehaviour
 {
-    [SerializeField] BrotherMannager _brotherMannager;
+    [SerializeField] LastNightBrotherMannager _brotherMannager;
     [SerializeField] SampleGrider _sampleGrider;
 
-    public BrotherMannager BrotherMannager => _brotherMannager;
+    public LastNightBrotherMannager BrotherMannager => _brotherMannager;
     public SampleGrider SampleGrider => _sampleGrider;
 
     public async UniTask StartLastSceneEvent()
     {
         if (_brotherMannager == null)
         {
-            Debug.LogWarning("[LastNightEventManager] BrotherMannagerがアサインされていません。", this);
+            Debug.LogWarning("[LastNightEventManager] LastNightBrotherMannagerがアサインされていません。", this);
             return;
         }
 
@@ -34,7 +34,7 @@ public class LastNightEventManager : MonoBehaviour
     {
         if (_brotherMannager == null)
         {
-            Debug.LogWarning("[LastNightEventManager] BrotherMannagerがアサインされていません。", this);
+            Debug.LogWarning("[LastNightEventManager] LastNightBrotherMannagerがアサインされていません。", this);
             return;
         }
 

@@ -77,15 +77,16 @@ public class Fade : SingletonMonoBehaviour<Fade>
     }
 
     /// <summary>
-    /// フェードアウト（画面を暗くする）UniTask版
+    /// フェードアウト（画面を暗くする）UniTask版。色を省略したときは黒。
     /// </summary>
-    public async UniTask FadeOutAsync(float duration = -1f)
+    public async UniTask FadeOutAsync(float duration = -1f, Color color = default)
     {
         if (isFading) return;
         isFading = true;
         if (duration < 0)
             duration = defaultDuration;
 
+        ApplyFadeColor(color);
         if (fadeCanvasGroup != null)
             fadeCanvasGroup.blocksRaycasts = true;
         EnsureCamera();
@@ -146,6 +147,26 @@ public class Fade : SingletonMonoBehaviour<Fade>
 
         if (to == 0f)
             fadeCanvasGroup.blocksRaycasts = false;
+    }
+
+    void ApplyFadeColor(Color color)
+    {
+        if (color == default)
+        {
+            color = Color.black;
+        }
+
+        color.a = 1f;
+        fadeColor = color;
+        if (fadeImage == null && fadeCanvasGroup != null)
+        {
+            fadeImage = fadeCanvasGroup.GetComponent<UnityEngine.UI.Image>();
+        }
+
+        if (fadeImage != null)
+        {
+            fadeImage.color = color;
+        }
     }
 
     void ApplyCameraSpace(Canvas canvas)

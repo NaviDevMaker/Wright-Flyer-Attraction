@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 /// <summary>
 /// 指定したCameraとの初期オフセットと回転を常に維持し、
@@ -7,39 +8,46 @@ using UnityEngine;
 public class CameraChaser : MonoBehaviour
 {
     [Header("追従するカメラ")]
-    [SerializeField] 
-    private Camera targetCamera;
+    [FormerlySerializedAs("targetCamera")]
+    [SerializeField]
+    Camera _targetCamera;
 
-    private Vector3 initialOffset;
-    private Quaternion initialRotation;
-    [SerializeField] private bool initialized = false;
+    Vector3 initialOffset;
+    Quaternion initialRotation;
+    Camera _followedCamera;
+    [SerializeField] bool initialized = false;
 
-    void Start()
+    Camera targetCamera
     {
-        if (targetCamera == null)
+        get
         {
-            Debug.LogWarning("[CameraChaser] 追従するCameraが指定されていません。");
-            enabled = false;
-            return;
+            if (_targetCamera != null)
+            {
+                return _targetCamera;
+            }
+
+            var origin = XROriginProvider.instance != null ? XROriginProvider.instance.Origin : null;
+            return origin != null ? origin.Camera : null;
         }
-
-        // ゲーム開始時のカメラとこのオブジェクトの相対的な位置＆回転を記録
-        initialOffset = transform.position - targetCamera.transform.position;
-        // カメラの回転に対する相対回転を記録
-        initialRotation = Quaternion.Inverse(targetCamera.transform.rotation) * transform.rotation;
-
-        initialized = true;
     }
 
     void Update()
     {
-        if (!initialized) return;
+        var camera = targetCamera;
+        if (camera == null)
+        {
+            return;
+        }
 
-        // カメラの現在の位置＆回転から、開始時のオフセット＆回転を維持
-        transform.position = targetCamera.transform.position + targetCamera.transform.rotation * initialOffset;
-        transform.rotation = targetCamera.transform.rotation * initialRotation;
-        Debug.Log(
-       $"Camera Y: {targetCamera.transform.position.y:F3}, " +
-       $"Object Y: {transform.position.y:F3}");
+        if (_followedCamera != camera)
+        {
+            initialOffset = transform.position - camera.transform.position;
+            initialRotation = Quaternion.Inverse(camera.transform.rotation) * transform.rotation;
+            _followedCamera = camera;
+            initialized = true;
+        }
+
+        transform.position = camera.transform.position + camera.transform.rotation * initialOffset;
+        transform.rotation = camera.transform.rotation * initialRotation;
     }
 }

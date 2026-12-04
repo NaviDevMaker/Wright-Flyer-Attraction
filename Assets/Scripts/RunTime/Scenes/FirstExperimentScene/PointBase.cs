@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
@@ -6,7 +7,8 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 [RequireComponent(typeof(Collider))]
 public class PointBase : XRSimpleInteractable
 {
-    [SerializeField] GameObject _targetObject;
+    [FormerlySerializedAs("_targetObject")]
+    [SerializeField] GameObject _pointTargetObj;
     [SerializeField] Color _pointingColor = Color.red;
 
     Material _material;
@@ -15,15 +17,15 @@ public class PointBase : XRSimpleInteractable
     protected override void Awake()
     {
         base.Awake();
-        if (_targetObject == null)
+        if (_pointTargetObj == null)
         {
-            _targetObject = gameObject;
+            _pointTargetObj = gameObject;
         }
 
-        var targetRenderer = _targetObject.GetComponent<Renderer>();
+        var targetRenderer = _pointTargetObj.GetComponent<Renderer>();
         if (targetRenderer == null)
         {
-            targetRenderer = _targetObject.GetComponentInChildren<Renderer>();
+            targetRenderer = _pointTargetObj.GetComponentInChildren<Renderer>();
         }
 
         if (targetRenderer == null)

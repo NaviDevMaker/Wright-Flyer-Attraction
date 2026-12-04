@@ -1,15 +1,20 @@
 using UnityEngine;
-using System.Collections.Generic;
 using Game.Environment;
 public class StartSceneEvent : EventBase
 {
     [SerializeField]   private StartSceneBrotherManager _startSceneBrotherManager;
-    [SerializeField] List<GroundMover> _groundMovers;
+    [SerializeField] GroundMoveManager _groundMoveManager;
 
     public override void Initialize(EventTriggerBase trigger)
     {
         base.Initialize(trigger);
-        _groundMovers.ForEach(mover => mover.Initilaize(_startSceneBrotherManager.IsConversationState));
+        if (_groundMoveManager == null || _startSceneBrotherManager == null)
+        {
+            Debug.LogWarning("[StartSceneEvent] GroundMoveManagerかStartSceneBrotherManagerがありません。", this);
+            return;
+        }
+
+        _groundMoveManager.Initialize(_startSceneBrotherManager.IsConversationState);
     }
     protected override void StartEvent()
     {

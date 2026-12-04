@@ -20,6 +20,7 @@ namespace WrightFliyer.OutoGame
             instance = (T)this;
             transform.SetParent(null);
             DontDestroyOnLoad(gameObject);
+            Debug.Log($"Singleton:{gameObject.name}");
         }
 
         protected virtual void OnDestroy()

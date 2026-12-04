@@ -119,6 +119,38 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &5917938
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5917939}
+  m_Layer: 0
+  m_Name: RelatedXROrigin (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5917939
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5917938}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 2.97144, z: -11.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 747025744}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &15114491
 GameObject:
   m_ObjectHideFlags: 0
@@ -483,11 +515,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.51
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -3.3
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalRotation.w
@@ -627,6 +659,75 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &747025743
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 747025744}
+  - component: {fileID: 747025745}
+  m_Layer: 0
+  m_Name: XROriginSetup
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &747025744
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 747025743}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.05571, y: -2.97144, z: 18.33266}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5917939}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &747025745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 747025743}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05925aae2f0ece346b75d33d00f1da6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::XROriginSetup
+  _scenePositions:
+  - <SceneNames>k__BackingField: 1
+    <StartPos>k__BackingField: {x: 0, y: 0, z: 0}
+    <IsSetuped>k__BackingField: 1
+  - <SceneNames>k__BackingField: 2
+    <StartPos>k__BackingField: {x: 0, y: 0, z: -3.3}
+    <IsSetuped>k__BackingField: 1
+  - <SceneNames>k__BackingField: 3
+    <StartPos>k__BackingField: {x: 0, y: 0, z: 3.1}
+    <IsSetuped>k__BackingField: 1
+  - <SceneNames>k__BackingField: 4
+    <StartPos>k__BackingField: {x: 0, y: 0, z: 3.1}
+    <IsSetuped>k__BackingField: 1
+  - <SceneNames>k__BackingField: 5
+    <StartPos>k__BackingField: {x: 0, y: 0, z: 3.1}
+    <IsSetuped>k__BackingField: 1
+  - <SceneNames>k__BackingField: 6
+    <StartPos>k__BackingField: {x: 0, y: 0, z: 3.1}
+    <IsSetuped>k__BackingField: 1
+  - <SceneNames>k__BackingField: 7
+    <StartPos>k__BackingField: {x: 0, y: 0, z: 3.1}
+    <IsSetuped>k__BackingField: 1
+  - <SceneNames>k__BackingField: 0
+    <StartPos>k__BackingField: {x: 0, y: 0, z: -11.5}
+    <IsSetuped>k__BackingField: 1
 --- !u!1 &862085120
 GameObject:
   m_ObjectHideFlags: 0
@@ -847,8 +948,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 13.07, y: 13.07, z: 13.07}
-  m_ConstrainProportionsScale: 1
+  m_LocalScale: {x: 13.07, y: 1.59, z: 13.07}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1073,7 +1174,7 @@ MonoBehaviour:
   m_StartingInteractionStrengthFilters: []
   m_AutoFindParentInteractableInHierarchy: 0
   m_ParentInteractableObject: {fileID: 0}
-  _targetObject: {fileID: 967449556}
+  _pointTargetObj: {fileID: 967449556}
   _pointingColor: {r: 1, g: 0, b: 0, a: 1}
   _type: 2
   _effectDuration: 0
@@ -1476,7 +1577,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3aae7aa16b3fcda43bfd6a58e8e2b789, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraChaser
-  targetCamera: {fileID: 1641156562}
+  _targetCamera: {fileID: 1641156562}
   initialized: 0
 --- !u!1 &1181527645
 GameObject:
@@ -2085,6 +2186,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: XR Interaction Simulator
       objectReference: {fileID: 0}
+    - target: {fileID: 8135023674665499069, guid: 58d0a4ac86f2348deb02f3880c71378e, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8518324294302271954, guid: 58d0a4ac86f2348deb02f3880c71378e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 62.07239
@@ -2414,7 +2519,7 @@ MonoBehaviour:
   m_StartingInteractionStrengthFilters: []
   m_AutoFindParentInteractableInHierarchy: 0
   m_ParentInteractableObject: {fileID: 0}
-  _targetObject: {fileID: 1834101684}
+  _pointTargetObj: {fileID: 1834101684}
   _pointingColor: {r: 1, g: 0, b: 0, a: 1}
   _type: 0
   _effectDuration: 0
@@ -2788,7 +2893,7 @@ MonoBehaviour:
   m_StartingInteractionStrengthFilters: []
   m_AutoFindParentInteractableInHierarchy: 0
   m_ParentInteractableObject: {fileID: 0}
-  _targetObject: {fileID: 2081501159}
+  _pointTargetObj: {fileID: 2081501159}
   _pointingColor: {r: 1, g: 0, b: 0, a: 1}
   _type: 1
   _effectDuration: 0
@@ -2809,3 +2914,4 @@ SceneRoots:
   - {fileID: 1181527646}
   - {fileID: 937332676}
   - {fileID: 537092423}
+  - {fileID: 5917939}
