@@ -9,6 +9,7 @@ public class Meter : MonoBehaviour
     [SerializeField, Min(0f)] float _moveAmount = 15f;
     [SerializeField, Min(0f)] float _returnAmount = 40f;
     [SerializeField, Min(0f)] float _shakeSpeed = 1.2f;
+    [SerializeField] GameObject _meterBackObj;
 
     float _angle;
     float _maxAngle;
@@ -41,7 +42,17 @@ public class Meter : MonoBehaviour
         _angle = _startAngle;
         ApplyAngle();
         CaptureRotations();
-        gameObject.SetActive(true);
+        SetVisible(true);
+    }
+
+    public void SetVisible(bool active)
+    {
+        if (_meterBackObj != null)
+        {
+            _meterBackObj.SetActive(active);
+        }
+
+        gameObject.SetActive(active);
     }
 
     void Update()

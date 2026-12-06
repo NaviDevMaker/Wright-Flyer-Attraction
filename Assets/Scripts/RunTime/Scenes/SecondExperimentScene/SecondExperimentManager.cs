@@ -18,11 +18,11 @@ public class SecondExperimentManager : MonoBehaviour
     {
         if (_meter != null)
         {
-            _meter.gameObject.SetActive(false);
+            _meter.SetVisible(false);
         }
 
         if (_clayMeshDeformer == null || _sucessObject == null) return;
-        _objectChanger.Switch(_sucessObject,_clayMeshDeformer.gameObject);
+        _objectChanger.Switch(_sucessObject, _clayMeshDeformer.gameObject, false);
     }
     public void Initialize()
     {
@@ -103,7 +103,7 @@ public class SecondExperimentManager : MonoBehaviour
         var effectSet = new PlayEffectSet
         {
             Position = position,
-            Scale = Vector3.one,
+            Scale = new Vector3(3f, 3f, 3f),
             Index = GetInstanceID(),
             IsDesignate = true,
             Duration = _effectDuration
@@ -111,7 +111,7 @@ public class SecondExperimentManager : MonoBehaviour
         var animationSet = new PlayAnimationSet
         {
             Position = position,
-            Scale = Vector3.one,
+            Scale = new Vector3(2f, 2f, 2f),
             Index = GetInstanceID(),
             IsDesignate = true,
             Duration = _effectDuration
@@ -130,7 +130,7 @@ public class SecondExperimentManager : MonoBehaviour
     void SwitchToSuccess()
     {
         GameObject current = _clayMeshDeformer != null ? _clayMeshDeformer.gameObject : null;
-        _objectChanger.Switch(current, _sucessObject);
+        _objectChanger.Switch(current, _sucessObject, false);
     }
 
     UniTask MissingSmokeAsync()

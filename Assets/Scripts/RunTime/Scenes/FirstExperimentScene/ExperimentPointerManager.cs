@@ -13,6 +13,9 @@ public class ExperimentPointerData
 
     [field: SerializeField]
     public GameObject targetObj { get; private set; }
+
+    [field: SerializeField]
+    public List<GameObject> hideObjects { get; private set; } = new();
 }
 
 public class ExperimentPointerManager : MonoBehaviour
@@ -41,7 +44,7 @@ public class ExperimentPointerManager : MonoBehaviour
         _pointers.ForEach(data =>
         {
             data.Pointer.Intialize(ExecuteResult);
-            _objectChanger.Switch(data.targetObj, data.Pointer.gameObject);
+            _objectChanger.Switch(data.targetObj, data.Pointer.gameObject, false);
         });
     }
 
@@ -152,10 +155,52 @@ public class ExperimentPointerManager : MonoBehaviour
             return;
         }
 
-        var current = isNew ? pointer.gameObject : data.targetObj;
-        var newObj = isNew ? data.targetObj : pointer.gameObject;
-         _objectChanger.Switch(current,newObj);
+        GameObject[] listed = CollectHideObjects(data);
+        if (isNew)
+        {
+            _objectChanger.Switch(WithPointer(listed, pointer.gameObject), false, data.targetObj);
+            return;
+        }
 
+        _objectChanger.Switch(new[] { data.targetObj }, false, WithPointer(listed, pointer.gameObject));
+    }
+
+    static GameObject[] CollectHideObjects(ExperimentPointerData data)
+    {
+        List<GameObject> list = data.hideObjects;
+        if (list == null || list.Count == 0)
+        {
+            return Array.Empty<GameObject>();
+        }
+
+        return list.ToArray();
+    }
+
+    static GameObject[] WithPointer(GameObject[] listed, GameObject pointerObject)
+    {
+        int count = listed == null ? 0 : listed.Length;
+        if (pointerObject == null)
+        {
+            return listed ?? Array.Empty<GameObject>();
+        }
+
+        bool includePointer = count == 0 || Array.IndexOf(listed, pointerObject) < 0;
+        int length = includePointer ? count + 1 : count;
+        var result = new GameObject[length];
+        result[0] = pointerObject;
+        int index = 1;
+        for (int i = 0; i < count; i++)
+        {
+            if (listed[i] == pointerObject)
+            {
+                continue;
+            }
+
+            result[index] = listed[i];
+            index++;
+        }
+
+        return result;
     }
     void StartEvent()
     {

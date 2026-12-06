@@ -4,7 +4,7 @@ using WrightFliyer.OutoGame.Dialog;
 
 public class ConversationState : StateBase<BrotherController>
 {
-    private static bool _isConversationRunning;
+    private bool _isConversationRunning;
     private CancellationTokenSource _cts;
 
     public ConversationState(BrotherController owner) : base(owner)
@@ -35,7 +35,6 @@ public class ConversationState : StateBase<BrotherController>
         }
 
         _isConversationRunning = true;
-        _owner.StopWalk();
         await DialogManager.instance.ShowDialog(DialogStep.Step1);
         token.ThrowIfCancellationRequested();
         await SceneTransitioner.instance.TransitionAsync(SceneNames.FirstFlyScene);

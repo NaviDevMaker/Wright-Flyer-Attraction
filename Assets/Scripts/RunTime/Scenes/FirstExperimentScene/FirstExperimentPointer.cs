@@ -39,7 +39,7 @@ public class FirstExperimentPointer : PointBase
         var effectSet = new PlayEffectSet
         {
             Position = transform.position,
-            Scale = Vector3.one,
+            Scale = new Vector3(3f, 3f, 3f),
             Index = GetInstanceID(),
             IsDesignate = true,
             Duration = _effectDuration
@@ -47,7 +47,7 @@ public class FirstExperimentPointer : PointBase
         var animationSet = new PlayAnimationSet
         {
             Position = transform.position,
-            Scale = Vector3.one,
+            Scale = new Vector3(2f, 2f, 2f),
             Index = GetInstanceID(),
             IsDesignate = true,
             Duration = _effectDuration

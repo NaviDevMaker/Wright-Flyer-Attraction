@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: DistanceEventData
   m_EditorClassIdentifier: Assembly-CSharp::DistanceEventData
   <TriggerType>k__BackingField: 0
-  <targetObj>k__BackingField: {fileID: 3232299159472621322, guid: c26df985374603949913250470c503b3, type: 3}
-  <_amplitude>k__BackingField: 10
-  <_speed>k__BackingField: 5
+  <targetObj>k__BackingField: {fileID: 2692797417431587869, guid: d1eec133156fa7849892185ca6625377, type: 3}
+  <_amplitude>k__BackingField: 0.5
+  <_speed>k__BackingField: 1

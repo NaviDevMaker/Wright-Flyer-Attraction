@@ -7,6 +7,7 @@ public class EscapeState : StateBase<CrashBrotherController>
     const float GroundRayOriginHeight = 2f;
     const float GroundRayDistance = 10f;
     const float ArriveDistance = 0.05f;
+    const int RaiseHandFrame = 40;
 
     CancellationTokenSource _cts;
 
@@ -34,9 +35,61 @@ public class EscapeState : StateBase<CrashBrotherController>
 
     async UniTaskVoid EscapeAsync(CancellationToken token)
     {
+        await WaitRaiseHandAsync(token);
+        token.ThrowIfCancellationRequested();
         await MoveToPlayerFront(token);
         token.ThrowIfCancellationRequested();
         _owner.ChangeState(_owner.CrashConversationState);
+    }
+
+    async UniTask WaitRaiseHandAsync(CancellationToken token)
+    {
+        Animator animator = _owner.Animator;
+        if (animator == null)
+        {
+            Debug.LogWarning("[EscapeState] Animatorが見つかりません。");
+            return;
+        }
+
+        float raiseNormalizedTime = 0f;
+        bool hasRaiseTime = false;
+        while (!token.IsCancellationRequested)
+        {
+            if (!animator.IsInTransition(0))
+            {
+                AnimatorStateInfo info = animator.GetCurrentAnimatorStateInfo(0);
+                if (info.IsName("Escape"))
+                {
+                    if (!hasRaiseTime)
+                    {
+                        raiseNormalizedTime = ResolveRaiseHandNormalizedTime(animator);
+                        hasRaiseTime = true;
+                    }
+
+                    if (info.normalizedTime >= raiseNormalizedTime)
+                    {
+                        return;
+                    }
+                }
+            }
+
+            await UniTask.Yield(PlayerLoopTiming.Update, token);
+        }
+    }
+
+    static float ResolveRaiseHandNormalizedTime(Animator animator)
+    {
+        AnimatorClipInfo[] clips = animator.GetCurrentAnimatorClipInfo(0);
+        if (clips.Length > 0 && clips[0].clip != null)
+        {
+            AnimationClip clip = clips[0].clip;
+            if (clip.length > 0f && clip.frameRate > 0f)
+            {
+                return (RaiseHandFrame / clip.frameRate) / clip.length;
+            }
+        }
+
+        return RaiseHandFrame / 119f;
     }
 
     async UniTask MoveToPlayerFront(CancellationToken token)

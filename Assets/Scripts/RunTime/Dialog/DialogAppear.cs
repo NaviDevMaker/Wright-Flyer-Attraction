@@ -2,10 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using Cysharp.Threading.Tasks;
-using UnityEngine.InputSystem;
 using System;
 using System.Linq;
-using UnityEngine.UI;
 
 namespace WrightFliyer.OutoGame.Dialog
 {
@@ -37,15 +35,7 @@ namespace WrightFliyer.OutoGame.Dialog
         [SerializeField]
         private float charInterval = 0.05f;
 
-        [Tooltip("コントローラー決定ボタンのInputAction名(例: Submit, XRI RightHand/PrimaryButton など)")]
-        [SerializeField]
-        private string confirmActionName = "XRI UI/Click";
-
-        [Tooltip("アクションアセット(プロジェクトで管理しているもの)")]
-        [SerializeField]
-        private InputActionAsset inputActions;
-
-        private InputAction confirmAction;
+        Func<UniTask> _waitConfirm;
         private int currentIndex = 0;
         private bool isDialogActive = false;
         bool _isInitialized = false;
@@ -55,10 +45,6 @@ namespace WrightFliyer.OutoGame.Dialog
 
         void Awake()
         {
-            if (inputActions != null && !string.IsNullOrEmpty(confirmActionName))
-            {
-                confirmAction = inputActions.FindAction(confirmActionName, throwIfNotFound: false);
-            }
             if (_dialogObject != null)
             {
                 _dialogObject.SetActive(false);
@@ -73,16 +59,6 @@ namespace WrightFliyer.OutoGame.Dialog
             }
         }
 
-        void OnEnable()
-        {
-            confirmAction?.Enable();
-        }
-
-        void OnDisable()
-        {
-            confirmAction?.Disable();
-        }
-
         /// <summary>
         /// ダイアログ表示開始
         /// </summary>
@@ -91,8 +67,9 @@ namespace WrightFliyer.OutoGame.Dialog
         //    ShowAsync().Forget();
         //}
 
-        public void Initialize(ref GameObject dialogObject,ref TMP_Text dialogText,ref TMP_Text nameText)
+        public void Initialize(ref GameObject dialogObject, ref TMP_Text dialogText, ref TMP_Text nameText, Func<UniTask> waitConfirm)
         {
+            _waitConfirm = waitConfirm;
             if (_isInitialized) return;
             _dialogObject = dialogObject;
             _dialogText = dialogText;
@@ -128,9 +105,9 @@ namespace WrightFliyer.OutoGame.Dialog
                 {
                     await UniTask.Delay(AutoHideMilliseconds, ignoreTimeScale: true);
                 }
-                else
+                else if (_waitConfirm != null)
                 {
-                    await WaitForConfirmAsync();
+                    await _waitConfirm();
                 }
 
                 currentIndex++;
@@ -166,23 +143,6 @@ namespace WrightFliyer.OutoGame.Dialog
             {
                 _dialogText.text += c;
                 await UniTask.Delay((int)(charInterval * 1000), ignoreTimeScale: true);
-            }
-        }
-
-        /// <summary>
-        /// VRコントローラーの決定ボタン押下までUniTaskで待機
-        /// </summary>
-        private async UniTask WaitForConfirmAsync()
-        {
-            if (confirmAction == null)
-            {
-                return;
-            }
-
-            await UniTask.Yield(PlayerLoopTiming.Update);
-            while (!confirmAction.WasPressedThisFrame())
-            {
-                await UniTask.Yield(PlayerLoopTiming.Update);
             }
         }
 

@@ -39,7 +39,7 @@ public class BrotherController : ContolleBase<BrotherController>
     public float RotateDuration => _rotateDuration;
     public float WalkDuration => _walkDuration;
 
-    private void Awake()
+    protected override void Awake()
     {
         base.Awake();
         _moveToPlayerState = new MoveToPlayerState(this);

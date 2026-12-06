@@ -2,21 +2,55 @@ using UnityEngine;
 
 public class ObjectChanger
 {
-    public void Switch(GameObject currentObj, GameObject newObj)
+    public void Switch(GameObject currentObj, GameObject newObj, bool isSetPos = true)
     {
-        if (currentObj != null && newObj != null && currentObj.transform.position != newObj.transform.position)
+        Switch(new[] { currentObj }, isSetPos, newObj);
+    }
+
+    public void Switch(GameObject[] currentObjects, bool isSetPos = true, params GameObject[] newObjects)
+    {
+        GameObject currentObj = First(currentObjects);
+        GameObject newObj = First(newObjects);
+        if (isSetPos && currentObj != null && newObj != null && currentObj.transform.position != newObj.transform.position)
         {
             newObj.transform.position = currentObj.transform.position;
         }
 
-        if (newObj != null)
+        SetActive(newObjects, true);
+        SetActive(currentObjects, false);
+    }
+
+    static GameObject First(GameObject[] objects)
+    {
+        if (objects == null)
         {
-            newObj.SetActive(true);
+            return null;
         }
 
-        if (currentObj != null)
+        for (int i = 0; i < objects.Length; i++)
         {
-            currentObj.SetActive(false);
+            if (objects[i] != null)
+            {
+                return objects[i];
+            }
+        }
+
+        return null;
+    }
+
+    static void SetActive(GameObject[] objects, bool active)
+    {
+        if (objects == null)
+        {
+            return;
+        }
+
+        for (int i = 0; i < objects.Length; i++)
+        {
+            if (objects[i] != null)
+            {
+                objects[i].SetActive(active);
+            }
         }
     }
 }

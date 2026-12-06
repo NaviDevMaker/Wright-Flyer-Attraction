@@ -1,6 +1,7 @@
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using TMPro;
+using System;
 namespace WrightFliyer.OutoGame.Dialog
 {
     /// <summary>
@@ -13,6 +14,8 @@ namespace WrightFliyer.OutoGame.Dialog
         [SerializeField] GameObject _dialogUIs;
         [SerializeField] TMP_Text _dialogText;
         [SerializeField] TMP_Text _nameText;
+
+        public Canvas DialogCanvas => _dialogCanvas;
         /// <summary>
         /// 現在アクティブなDialogAppear
         /// </summary>
@@ -94,8 +97,22 @@ namespace WrightFliyer.OutoGame.Dialog
                 Debug.LogWarning("シーン内にDialogAppearがありません。");
                 return;
             }
-            CurrentDialogAppear.Initialize(ref _dialogUIs,ref _dialogText,ref _nameText);
+            CurrentDialogAppear.Initialize(ref _dialogUIs, ref _dialogText, ref _nameText, CreateWaitConfirm());
             HideDialog();
+        }
+
+        Func<UniTask> CreateWaitConfirm()
+        {
+            UIPointer pointer = FindAnyObjectByType<UIPointer>(FindObjectsInactive.Include);
+            if (pointer == null)
+            {
+                var pointerObject = new GameObject(nameof(UIPointer));
+                DontDestroyOnLoad(pointerObject);
+                pointerObject.AddComponent<BoxCollider>();
+                pointer = pointerObject.AddComponent<UIPointer>();
+            }
+
+            return () => pointer.WaitUntilConfirmAsync();
         }
     }
 }

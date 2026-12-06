@@ -29,6 +29,8 @@ public abstract class EffectBase
 
     protected abstract string PrefabResourcePath { get; }
 
+    protected virtual Vector3 SpawnPositionOffset => Vector3.zero;
+
     public virtual void Initialize()
     {
         _prefab = Resources.Load<GameObject>(PrefabResourcePath);
@@ -48,7 +50,7 @@ public abstract class EffectBase
         StopEffect(stopSet);
 
         GameObject instance = set.IsDesignate
-            ? UnityEngine.Object.Instantiate(_prefab, set.Position, Quaternion.identity)
+            ? UnityEngine.Object.Instantiate(_prefab, set.Position + SpawnPositionOffset, Quaternion.identity)
             : UnityEngine.Object.Instantiate(_prefab);
         if (set.IsDesignate)
         {

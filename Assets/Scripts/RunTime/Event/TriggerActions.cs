@@ -11,11 +11,12 @@ public static class TriggerActions
         if (target == null || isTriggered == null)
             return;
         var originPos = floatInfomation._originPos;
-        var obj = UnityEngine.Object.Instantiate(target, originPos, Quaternion.identity);
+        var obj = UnityEngine.Object.Instantiate(target, originPos, target.transform.rotation);
         Transform targetTransform = obj.transform;
         float elapsed = 0f;
         var speed = floatInfomation._speed;
         var aplitude = floatInfomation._amplitude;
+        bool triggered = false;
         try
         {
             while (!isTriggered())
@@ -30,11 +31,22 @@ public static class TriggerActions
                 targetTransform.position = next;
                 await UniTask.Yield(PlayerLoopTiming.Update, token);
             }
+
+            triggered = true;
         }
         finally
         {
-            if (target != null)
-                targetTransform.position = originPos;
+            if (obj != null)
+            {
+                if (triggered)
+                {
+                    obj.SetActive(false);
+                }
+                else
+                {
+                    targetTransform.position = originPos;
+                }
+            }
         }
 
        

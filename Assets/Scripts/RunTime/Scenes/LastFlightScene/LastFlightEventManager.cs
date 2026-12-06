@@ -34,6 +34,11 @@ public class LastFlightEventManager : MonoBehaviour
             return;
         }
 
+        if (_lastFlightGriderController != null)
+        {
+            _brotherMannager.SetGrider(_lastFlightGriderController.transform);
+        }
+
         if (DialogManager.instance == null)
         {
             Debug.LogWarning("[LastFlightEventManager] DialogManagerが見つかりません。", this);
@@ -71,6 +76,13 @@ public class LastFlightEventManager : MonoBehaviour
                 }
 
                 await _lastFlightGriderController.StartFlight();
+                break;
+            case 3:
+                if (_brotherMannager != null)
+                {
+                    _brotherMannager.StopLookAtGrider();
+                }
+
                 break;
             default:
                 await UniTask.CompletedTask;

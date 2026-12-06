@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using WrightFliyer.OutoGame.Dialog;
@@ -6,7 +7,7 @@ public class Sucess1EventManager : MonoBehaviour
 {
     [SerializeField] AutoFlightPlane _autoFlightPlane;
     [SerializeField] FlightMonitor _flightMonitor;
-    [SerializeField] SucessSceneBrotherController _brotherController;
+    [SerializeField] List<SucessSceneBrotherController> _brotherControllers;
 
     public async UniTask StartSucess1Event()
     {
@@ -24,18 +25,27 @@ public class Sucess1EventManager : MonoBehaviour
 
         _autoFlightPlane.Initialize();
         _flightMonitor.StartFly(_autoFlightPlane);
-        if (_brotherController != null)
-        {
-            _brotherController.Initialize(() => _autoFlightPlane.transform.position);
-            _brotherController.StartThink();
-        }
-        else
+        if (_brotherControllers == null || _brotherControllers.Count == 0)
         {
             Debug.LogWarning("[Sucess1EventManager] SucessSceneBrotherControllerがアサインされていません。");
         }
+        else
+        {
+            for (int i = 0; i < _brotherControllers.Count; i++)
+            {
+                SucessSceneBrotherController brother = _brotherControllers[i];
+                if (brother == null)
+                {
+                    continue;
+                }
+
+                brother.Initialize(() => _autoFlightPlane.transform.position);
+                brother.StartThink();
+            }
+        }
 
         await UniTask.WaitUntil(_flightMonitor.IsTurnCountOverBorder, cancellationToken: destroyCancellationToken);
-        _brotherController?.StartSolve();
+        StartSolve();
 
         if (DialogManager.instance == null)
         {
@@ -52,5 +62,18 @@ public class Sucess1EventManager : MonoBehaviour
         }
 
         await SceneTransitioner.instance.TransitionAsync(SceneNames.SecondExperimentScene);
+    }
+
+    void StartSolve()
+    {
+        if (_brotherControllers == null)
+        {
+            return;
+        }
+
+        for (int i = 0; i < _brotherControllers.Count; i++)
+        {
+            _brotherControllers[i]?.StartSolve();
+        }
     }
 }

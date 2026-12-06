@@ -3,7 +3,8 @@ using UnityEngine;
 
 public class CreateAnimationEffect : AnimationEffectBase
 {
-    const float SwingSpeed = Mathf.PI;
+    const float SwingSpeed = Mathf.PI　*　2f;
+    const float DefaultDuration = 1f;
 
     protected override string PrefabResourcePath => "Animations/CreateAnimation";
 
@@ -24,36 +25,51 @@ public class CreateAnimationEffect : AnimationEffectBase
 
         _playingAnimations[set.Index] = instance;
 
-        float elapsed = 0f;
-        if (set.IsLoop)
+        try
         {
-            while (instance != null)
+            float elapsed = 0f;
+            if (set.IsLoop)
             {
-                elapsed += Time.deltaTime;
-                instance.transform.localRotation = Quaternion.Euler(0f, 0f, PendulumAngle(elapsed));
-                await UniTask.Yield(PlayerLoopTiming.Update);
-            }
+                while (instance != null)
+                {
+                    elapsed += Time.deltaTime;
+                    ApplySwing(instance, elapsed);
+                    await UniTask.Yield(PlayerLoopTiming.LastPostLateUpdate);
+                }
 
-            return;
-        }
-
-        float duration = Mathf.Max(set.Duration, 0f);
-        if (duration <= 0f)
-        {
-            return;
-        }
-
-        while (elapsed < duration)
-        {
-            if (instance == null)
-            {
                 return;
             }
 
-            elapsed += Time.deltaTime;
-            instance.transform.localRotation = Quaternion.Euler(0f, 0f, PendulumAngle(elapsed));
-            await UniTask.Yield(PlayerLoopTiming.Update);
+            float duration = set.Duration > 0f ? set.Duration : DefaultDuration;
+            while (elapsed < duration)
+            {
+                if (instance == null)
+                {
+                    return;
+                }
+
+                elapsed += Time.deltaTime;
+                ApplySwing(instance, elapsed);
+                await UniTask.Yield(PlayerLoopTiming.LastPostLateUpdate);
+            }
         }
+        finally
+        {
+            if (!set.IsLoop)
+            {
+                StopAnimationEffect(new StopAnimationEffectSet { Index = set.Index });
+            }
+        }
+    }
+
+    static void ApplySwing(GameObject instance, float elapsed)
+    {
+        if (instance == null)
+        {
+            return;
+        }
+
+        instance.transform.localRotation = Quaternion.Euler(0f, 0f, PendulumAngle(elapsed));
     }
 
     static float PendulumAngle(float elapsed)

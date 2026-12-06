@@ -7,6 +7,7 @@ public class LastNightEventManager : MonoBehaviour
 {
     [SerializeField] LastNightBrotherMannager _brotherMannager;
     [SerializeField] SampleGrider _sampleGrider;
+    [SerializeField] DirectionalLightBehaviour _directionalLight;
 
     public LastNightBrotherMannager BrotherMannager => _brotherMannager;
     public SampleGrider SampleGrider => _sampleGrider;
@@ -59,17 +60,38 @@ public class LastNightEventManager : MonoBehaviour
         switch (step)
         {
             case 3:
-                if (_sampleGrider == null)
-                {
-                    Debug.LogWarning("[LastNightEventManager] SampleGriderがアサインされていません。", this);
-                    return;
-                }
-
-                await _sampleGrider.StartBuildAction();
+                await UniTask.WhenAll(BuildSampleGriderAsync(), RaiseDirectionalLightAsync());
                 break;
             default:
                 await UniTask.CompletedTask;
                 break;
         }
+    }
+
+    async UniTask BuildSampleGriderAsync()
+    {
+        if (_sampleGrider == null)
+        {
+            Debug.LogWarning("[LastNightEventManager] SampleGriderがアサインされていません。", this);
+            return;
+        }
+
+        await _sampleGrider.StartBuildAction();
+    }
+
+    async UniTask RaiseDirectionalLightAsync()
+    {
+        if (_directionalLight == null)
+        {
+            _directionalLight = FindAnyObjectByType<DirectionalLightBehaviour>();
+        }
+
+        if (_directionalLight == null)
+        {
+            Debug.LogWarning("[LastNightEventManager] DirectionalLightBehaviourが見つかりません。", this);
+            return;
+        }
+
+        await _directionalLight.RaiseIntensityAsync(destroyCancellationToken);
     }
 }

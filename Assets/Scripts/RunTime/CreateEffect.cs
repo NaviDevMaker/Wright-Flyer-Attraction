@@ -13,7 +13,7 @@ public class CreateEffect
         var effectSet = new PlayEffectSet
         {
             Position = position,
-            Scale = Vector3.one,
+            Scale = new Vector3(3f, 3f, 3f),
             Index = index,
             IsDesignate = true,
             Duration = _duration
@@ -21,7 +21,7 @@ public class CreateEffect
         var animationSet = new PlayAnimationSet
         {
             Position = position,
-            Scale = Vector3.one,
+            Scale = new Vector3(2f, 2f, 2f),
             Index = index,
             IsDesignate = true,
             Duration = _duration

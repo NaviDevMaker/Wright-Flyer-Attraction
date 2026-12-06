@@ -7,12 +7,51 @@ namespace WrightFliyer.InGame.LastFlight
     {
         [SerializeField] string _walkParameter = "IsWalking";
         [SerializeField] string _happinessState = "Happiness";
+        [SerializeField] string _thinkState = "Think";
         [SerializeField, Min(0f)] float _moveSpeed = 1.2f;
         [SerializeField, Min(0f)] float _stopDistance = 1.5f;
+
+        Transform _grider;
+        bool _lookAtGrider;
+
+        public Transform Grider => _grider;
+
+        public void SetGrider(Transform grider)
+        {
+            _grider = grider;
+        }
 
         public void PlayHappiness()
         {
             ControllerMotion.Play(Animator, _happinessState);
+        }
+
+        public void PlayThink()
+        {
+            ControllerMotion.Play(Animator, _thinkState);
+            if (_grider == null)
+            {
+                Debug.LogWarning("[OliverController] グライダーがありません。", this);
+                return;
+            }
+
+            _lookAtGrider = true;
+        }
+
+        public void StopLookAtGrider()
+        {
+            _lookAtGrider = false;
+        }
+
+        protected override void Update()
+        {
+            base.Update();
+            if (!_lookAtGrider || _grider == null)
+            {
+                return;
+            }
+
+            LastFlightMotion.FaceYaw(transform, _grider.position);
         }
 
         public UniTask WalkFacingPlayerAsync(Transform player)

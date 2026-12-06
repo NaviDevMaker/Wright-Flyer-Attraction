@@ -94,25 +94,21 @@ public class MoveToPlayerState : StateBase<BrotherController>
 
     private Vector3 GetDestination(Vector3 start, Vector3 targetPosition)
     {
-        Vector3 toTarget = targetPosition - start;
-        toTarget.y = 0f;
-        float distance = toTarget.magnitude;
-        if (distance <= _owner.ArriveDistance)
+        float zDelta = targetPosition.z - start.z;
+        if (Mathf.Abs(zDelta) <= _owner.ArriveDistance)
         {
             return start;
         }
 
-        var targetFoward = _owner.Target.transform.forward;
-        var fowardToTarget = targetFoward * _owner.ArriveDistance;
-        Vector3 destination = start + toTarget.normalized * distance + fowardToTarget;
-        destination.y = start.y;
+        Vector3 destination = start;
+        destination.z = targetPosition.z + _owner.Target.forward.z * _owner.ArriveDistance;
         return destination;
     }
 
     private static void SetPositionOnGround(Transform ownerTransform, Vector3 position)
     {
         Vector3 origin = position + Vector3.up * GroundRayOriginHeight;
-        if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, GroundRayDistance,LayerUtiliys.GetMask.Ground))
+        if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, GroundRayDistance, LayerUtiliys.GetMask.Ground))
         {
             position.y = hit.point.y;
         }

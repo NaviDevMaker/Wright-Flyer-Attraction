@@ -82,7 +82,7 @@ namespace WrightFliyer.OutoGame.SceneSettting
 
             RemoveExtraAudioListeners(scene);
 
-            if (XRSession.IsSessionScene(scene))
+            if (XRSession.IsSessionScene(scene) || EffectSceneLoader.IsEffectScene(scene))
             {
                 return;
             }

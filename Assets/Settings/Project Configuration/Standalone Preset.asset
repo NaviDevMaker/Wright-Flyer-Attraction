@@ -24,8 +24,9 @@ MonoBehaviour:
     probeSamplingDebugMesh: {fileID: 0}
     probeSamplingDebugTexture: {fileID: 0}
     probeVolumeBlendStatesCS: {fileID: 0}
-  m_RendererFeatures: []
-  m_RendererFeatureMap: 
+  m_RendererFeatures:
+  - {fileID: 8100000000000000001}
+  m_RendererFeatureMap: 0100aa9815fb6870
   m_UseNativeRenderPass: 0
   xrSystemData: {fileID: 11400000, guid: 60e1133243b97e347b653163a8c01b64, type: 2}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
@@ -50,4 +51,70 @@ MonoBehaviour:
   m_DepthAttachmentFormat: 0
   m_DepthTextureFormat: 0
   m_AccurateGbufferNormals: 0
-  m_IntermediateTextureMode: 0
+  m_IntermediateTextureMode: 1
+--- !u!114 &8100000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e110547dcf715004dbd808d078bd1d6a, type: 3}
+  m_Name: AdvancedEdgeDetection
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  m_Settings:
+    Event: 450
+    _ControlViaVolumes: 0
+    _CustomDataLayerMask:
+      serializedVersion: 2
+      m_Bits: 0
+    _DepthMaskLayerMask:
+      serializedVersion: 2
+      m_Bits: 0
+    _UseCustomData: 0
+    _UseDepthMask: 0
+    _UseCustomTexture: 0
+    _CustomTexture: {fileID: 0}
+    _CustomTextureLayerMask:
+      serializedVersion: 2
+      m_Bits: 0
+    _Thickness: 1
+    _ResolutionAdjust: 0
+    _UseDepthFade: 0
+    _FadeStart: 20
+    _FadeEnd: 40
+    _NormalsEdgeDetection: 1
+    _NormalsOffset: 0.1
+    _NormalsHardness: 0
+    _NormalsPower: 1
+    _DepthEdgeDetection: 1
+    _AcuteAngleFix: 0
+    _ViewDirThreshold: 1
+    _ViewDirThresholdScale: 50
+    _DepthThreshold: 1
+    _DepthHardness: 0.9
+    _DepthPower: 5
+    _EdgeColor: {r: 0, g: 0, b: 0, a: 1}
+    _UseEdgeBlendDepthFade: 0
+    _EdgeBlendFadeStart: 10
+    _EdgeBlendFadeEnd: 20
+    _UseSketchEdges: 0
+    _Amplitude: 0.005
+    _Frequency: 40
+    _ChangesPerSecond: 0
+    _UseGrain: 0
+    _GrainTexture: {fileID: 0}
+    _GrainStrength: 1
+    _GrainScale: 1
+    _UseUvOffset: 0
+    _OffsetNoise: {fileID: 0}
+    _OffsetNoiseScale: 0.4
+    _OffsetChangesPerSecond: 0
+    _OffsetStrength: 0.005
+  m_EdgeDetectionShader: {fileID: -6465566751694194690, guid: 2721fa7d24f75ba44bf446b4b0105f62, type: 3}
+  m_EdgeBlendShader: {fileID: -6465566751694194690, guid: 134968410aa280f49ada28cb69c64fdc, type: 3}
+  m_DepthMaskShader: {fileID: -6465566751694194690, guid: faccf2cc91431be459c0e9ac8ad01d2d, type: 3}
+  m_CustomDataShader: {fileID: -6465566751694194690, guid: 1828106f6c57d3849bb4c610a49ade2a, type: 3}
