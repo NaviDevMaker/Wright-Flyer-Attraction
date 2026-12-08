@@ -7,7 +7,12 @@ public enum SEType
     Typing,
     LastFlight,
     Grider,
-    Completed
+    Completed,
+    Think,
+    Discover,
+    Happiness,
+    Surprise,
+    ZuudouZixtuken
 }
 
 [CreateAssetMenu(fileName = "SEDatabase", menuName = "Audio/SEDatabase")]

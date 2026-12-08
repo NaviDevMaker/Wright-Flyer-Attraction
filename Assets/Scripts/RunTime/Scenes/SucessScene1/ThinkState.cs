@@ -14,7 +14,7 @@ public class ThinkState : StateBase<SucessSceneBrotherController>
             return;
         }
 
-        _owner.Animator.Play("Think");
+        ControllerMotion.PlayWithSe(_owner.Animator, _owner.transform, "Think", SEType.Think, _owner.destroyCancellationToken);
     }
 
     public override void OnExit()

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b76fea117c5cd0b4089cc4255f7c11f5, type: 3}
+  m_Name: Happiness
+  m_EditorClassIdentifier: Assembly-CSharp::SEData
+  <Speed>k__BackingField: 1
+  <Volume>k__BackingField: 1
+  <IsLoop>k__BackingField: 1
+  <SEType>k__BackingField: 8
+  <Clips>k__BackingField:
+  - {fileID: 8300000, guid: cd48f24877ae5884b98b54b44e8cc195, type: 3}

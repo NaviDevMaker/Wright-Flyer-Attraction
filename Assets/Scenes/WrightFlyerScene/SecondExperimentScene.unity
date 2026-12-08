@@ -2063,7 +2063,7 @@ Camera:
 --- !u!1001 &951531038
 PrefabInstance:
   m_ObjectHideFlags: 0
-    serializedVersion: 2
+  serializedVersion: 2
   m_Modification:
     serializedVersion: 3
     m_TransformParent: {fileID: 443064113}
@@ -2352,6 +2352,7 @@ MonoBehaviour:
   _returnAmount: 0.5
   _shakeSpeed: 0.1
   _meterBackObj: {fileID: 427802562}
+  _fan: {fileID: 1790271276}
 --- !u!1 &1231931932
 GameObject:
   m_ObjectHideFlags: 0
@@ -3770,6 +3771,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 809641599d6288b498a83c6c203788e0, type: 3}
+--- !u!1 &1790271276 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 809641599d6288b498a83c6c203788e0, type: 3}
+  m_PrefabInstance: {fileID: 1790271275}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1804154711
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4171,7 +4177,7 @@ MonoBehaviour:
     _countStep3: 40
   _sucessObject: {fileID: 279597931}
   _meter: {fileID: 1226782681}
-  _effectDuration: 1
+  _effectDuration: 4
 --- !u!1001 &1826421983
 PrefabInstance:
   m_ObjectHideFlags: 0

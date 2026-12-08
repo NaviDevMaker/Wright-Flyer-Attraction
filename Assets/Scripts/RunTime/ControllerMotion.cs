@@ -24,44 +24,223 @@ public class ControllerMotion
         animator.Play(stateName, 0, 0f);
     }
 
+    public static void PlayWithSe(Animator animator, Transform source, string stateName, SEType seType, CancellationToken token)
+    {
+        Play(animator, stateName);
+        PlayStateSe(animator, source, stateName, seType, token);
+    }
+
+    public static void PlayStateSe(Animator animator, Transform source, string stateName, SEType seType, CancellationToken token)
+    {
+        FollowStateSeAsync(animator, source, stateName, seType, token).Forget();
+    }
+
+    public static async UniTask PlayAndWaitWithSeAsync(Animator animator, Transform source, string stateName, SEType seType, CancellationToken token)
+    {
+        Play(animator, stateName);
+        int index = 0;
+        try
+        {
+            PlaySe(source, seType, out index);
+            await WaitClipAsync(animator, stateName, token);
+        }
+        catch (System.OperationCanceledException)
+        {
+        }
+        finally
+        {
+            StopSe(index, seType);
+        }
+    }
+
     public static async UniTask PlayAndWaitAsync(Animator animator, string stateName, CancellationToken token)
     {
         Play(animator, stateName);
+        await WaitForStateEndAsync(animator, stateName, token);
+    }
+
+    static async UniTask WaitForStateEndAsync(Animator animator, string stateName, CancellationToken token)
+    {
         if (animator == null || string.IsNullOrEmpty(stateName))
         {
             return;
         }
 
-        await UniTask.Yield(PlayerLoopTiming.Update, token);
-
         bool seen = false;
+        int missedFrames = 0;
+        float startNormalized = -1f;
+        const int MissLimit = 30;
+
         while (!token.IsCancellationRequested)
         {
-            AnimatorStateInfo info = animator.GetCurrentAnimatorStateInfo(0);
-            bool isTarget = info.IsName(stateName);
+            await UniTask.Yield(PlayerLoopTiming.LastPostLateUpdate, token);
+
             bool inTransition = animator.IsInTransition(0);
-            if (!inTransition && isTarget)
+            AnimatorStateInfo current = animator.GetCurrentAnimatorStateInfo(0);
+            bool isCurrent = current.IsName(stateName);
+            bool isNext = inTransition && animator.GetNextAnimatorStateInfo(0).IsName(stateName);
+            if (isCurrent || isNext)
             {
                 seen = true;
-                if (info.normalizedTime >= 1f)
+                missedFrames = 0;
+            }
+
+            if (!inTransition && isCurrent && !IsLoopState(animator, stateName))
+            {
+                if (startNormalized < 0f)
+                {
+                    startNormalized = current.normalizedTime;
+                }
+
+                float cycleEnd = Mathf.Floor(startNormalized) + 1f;
+                if (cycleEnd > startNormalized && current.normalizedTime >= cycleEnd)
                 {
                     return;
                 }
             }
-
-            if (seen && !inTransition && !isTarget)
+            else if (!inTransition && !isCurrent)
             {
-                return;
-            }
+                if (seen)
+                {
+                    return;
+                }
 
-            if (!seen && !inTransition && !isTarget)
-            {
-                Debug.LogWarning($"[ControllerMotion] {stateName} が再生されていません。");
-                return;
+                missedFrames++;
+                if (missedFrames >= MissLimit)
+                {
+                    Debug.LogWarning($"[ControllerMotion] {stateName} が再生されていません。");
+                    return;
+                }
             }
-
-            await UniTask.Yield(PlayerLoopTiming.Update, token);
         }
+    }
+
+    static async UniTaskVoid FollowStateSeAsync(Animator animator, Transform source, string stateName, SEType seType, CancellationToken token)
+    {
+        int index = 0;
+        try
+        {
+            Debug.Log($"呼びます");
+            await UniTask.Yield(cancellationToken: token);
+            PlaySe(source, seType, out index);
+            await WaitClipAsync(animator, stateName, token);
+        }
+        catch (System.OperationCanceledException)
+        {
+        }
+        finally
+        {
+             Debug.Log($"止めます");
+            StopSe(index, seType);
+        }
+    }
+
+    static async UniTask WaitClipAsync(Animator animator, string stateName, CancellationToken token)
+    {
+        if (IsLoopState(animator, stateName))
+        {
+            await WaitForStateEndAsync(animator, stateName, token);
+            return;
+        }
+
+        float length = ClipLength(animator, stateName);
+        float speed = animator != null && animator.speed > 0.01f ? animator.speed : 1f;
+        if (length > 0f)
+        {
+            await UniTask.Delay(System.TimeSpan.FromSeconds(length / speed), cancellationToken: token);
+            return;
+        }
+
+        await WaitForStateEndAsync(animator, stateName, token);
+    }
+
+    static bool IsLoopState(Animator animator, string stateName)
+    {
+        AnimationClip clip = FindClip(animator, stateName);
+        return clip != null && clip.isLooping;
+    }
+
+    static float ClipLength(Animator animator, string stateName)
+    {
+        if (animator == null || animator.runtimeAnimatorController == null || string.IsNullOrEmpty(stateName))
+        {
+            return 0f;
+        }
+
+        AnimationClip clip = FindClip(animator, stateName);
+        return clip != null ? clip.length : 0f;
+    }
+
+    static AnimationClip FindClip(Animator animator, string stateName)
+    {
+        if (animator == null || animator.runtimeAnimatorController == null || string.IsNullOrEmpty(stateName))
+        {
+            return null;
+        }
+
+        AnimationClip[] clips = animator.runtimeAnimatorController.animationClips;
+        AnimationClip fallback = null;
+        string collapsedState = CollapseDoubles(stateName);
+        for (int i = 0; i < clips.Length; i++)
+        {
+            AnimationClip clip = clips[i];
+            if (clip == null)
+            {
+                continue;
+            }
+
+            if (clip.name == stateName)
+            {
+                return clip;
+            }
+
+            if (fallback == null && CollapseDoubles(clip.name) == collapsedState)
+            {
+                fallback = clip;
+            }
+        }
+
+        return fallback;
+    }
+
+    static string CollapseDoubles(string value)
+    {
+        if (string.IsNullOrEmpty(value))
+        {
+            return value;
+        }
+
+        var collapsed = new System.Text.StringBuilder(value.Length);
+        for (int i = 0; i < value.Length; i++)
+        {
+            if (i == 0 || value[i] != value[i - 1])
+            {
+                collapsed.Append(value[i]);
+            }
+        }
+
+        return collapsed.ToString();
+    }
+
+    static void PlaySe(Transform source, SEType seType, out int index)
+    {
+        index = 0;
+        if (AudioManager.instance == null || source == null)
+        {
+            return;
+        };
+
+        AudioManager.instance.PlaySE(seType, source.position, out index);
+    }
+
+    static void StopSe(int index, SEType seType)
+    {
+        if (AudioManager.instance == null)
+        {
+            return;
+        }
+
+        AudioManager.instance.StopSE(index, seType);
     }
 
     public static async UniTask WalkFacingAsync(

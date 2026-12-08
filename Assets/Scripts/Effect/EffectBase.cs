@@ -50,7 +50,7 @@ public abstract class EffectBase
         StopEffect(stopSet);
 
         GameObject instance = set.IsDesignate
-            ? UnityEngine.Object.Instantiate(_prefab, set.Position + SpawnPositionOffset, Quaternion.identity)
+            ? UnityEngine.Object.Instantiate(_prefab, set.Position + SpawnPositionOffset, _prefab.transform.rotation)
             : UnityEngine.Object.Instantiate(_prefab);
         if (set.IsDesignate)
         {

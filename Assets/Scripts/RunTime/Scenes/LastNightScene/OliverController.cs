@@ -24,7 +24,7 @@ namespace WrightFliyer.InGame.LastNight
 
         public UniTask PlaySurpriseAsync()
         {
-            return LastNightMotion.PlayAndWaitAsync(Animator, _surpriseState, destroyCancellationToken);
+            return LastNightMotion.PlayAndWaitWithSeAsync(Animator, transform, _surpriseState, SEType.Surprise, destroyCancellationToken);
         }
     }
 }

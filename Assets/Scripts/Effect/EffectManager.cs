@@ -8,7 +8,8 @@ using WrightFliyer.OutoGame;
 public enum EffectType
 {
     Point,
-    Smoke
+    Smoke,
+    HuudouWind
 }
 
 public class EffectManager : SingletonMonoBehaviour<EffectManager>
@@ -17,6 +18,7 @@ public class EffectManager : SingletonMonoBehaviour<EffectManager>
 
     public PointEffect PointEffect { get; private set; }
     public SmokeEffect SmokeEffect { get; private set; }
+    public HuudouWindEffect HuudouWindEffect { get; private set; }
 
     public void Initialize()
     {
@@ -32,6 +34,10 @@ public class EffectManager : SingletonMonoBehaviour<EffectManager>
         SmokeEffect = new SmokeEffect();
         SmokeEffect.Initialize();
         _effects.Add(SmokeEffect);
+
+        HuudouWindEffect = new HuudouWindEffect();
+        HuudouWindEffect.Initialize();
+        _effects.Add(HuudouWindEffect);
     }
 
     EffectBase GetTargetEffect(EffectType type)
@@ -44,6 +50,9 @@ public class EffectManager : SingletonMonoBehaviour<EffectManager>
                 break;
             case EffectType.Smoke:
                 targetEffect = _effects.FirstOrDefault(effect => effect is SmokeEffect);
+                break;
+            case EffectType.HuudouWind:
+                targetEffect = _effects.FirstOrDefault(effect => effect is HuudouWindEffect);
                 break;
             default:
                 break;

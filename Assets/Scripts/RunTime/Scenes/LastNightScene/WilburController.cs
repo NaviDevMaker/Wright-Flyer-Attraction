@@ -19,7 +19,7 @@ namespace WrightFliyer.InGame.LastNight
 
         public UniTask PlayDiscoverAsync()
         {
-            return LastNightMotion.PlayAndWaitAsync(Animator, _discoverState, destroyCancellationToken);
+            return LastNightMotion.PlayAndWaitWithSeAsync(Animator, transform, _discoverState, SEType.Discover, destroyCancellationToken);
         }
 
         public async UniTask WalkToPlayerAndTapAsync(Transform player)

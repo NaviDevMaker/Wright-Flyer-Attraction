@@ -19,12 +19,12 @@ namespace WrightFliyer.InGame.LastFlight
 
         public void PlayHappiness()
         {
-            ControllerMotion.Play(Animator, _happinessState);
+            ControllerMotion.PlayWithSe(Animator, transform, _happinessState, SEType.Happiness, destroyCancellationToken);
         }
 
         public void PlayThink()
         {
-            ControllerMotion.Play(Animator, _thinkState);
+            ControllerMotion.PlayWithSe(Animator, transform, _thinkState, SEType.Think, destroyCancellationToken);
             if (_grider == null)
             {
                 Debug.LogWarning("[WilburController] グライダーがありません。", this);
