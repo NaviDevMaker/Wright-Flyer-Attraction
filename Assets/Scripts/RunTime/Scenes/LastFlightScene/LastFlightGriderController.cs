@@ -40,21 +40,42 @@ namespace WrightFliyer.InGame.LastFlight
             float duration = _flightTime;
             CancellationToken token = destroyCancellationToken;
             float elapsed = 0f;
-            while (elapsed < duration)
+            int lastFlightIndex = 0;
+            try
             {
-                elapsed += Time.deltaTime;
-                float t = duration <= 0f ? 1f : Mathf.Clamp01(elapsed / duration);
-                ApplyFlightPose(t);
-                if (t >= 1f)
+                if (AudioManager.instance != null)
                 {
-                    break;
+                    AudioManager.instance.PlaySE(SEType.LastFlight, transform.position, out lastFlightIndex);
                 }
 
-                await UniTask.Yield(PlayerLoopTiming.Update, token);
-            }
+                while (elapsed < duration)
+                {
+                    elapsed += Time.deltaTime;
+                    float t = duration <= 0f ? 1f : Mathf.Clamp01(elapsed / duration);
+                    ApplyFlightPose(t);
+                    if (AudioManager.instance != null)
+                    {
+                        AudioManager.instance.SetSEPosition(lastFlightIndex, SEType.LastFlight, transform.position);
+                    }
 
-            ApplyFlightPose(1f);
-            _isFlying = false;
+                    if (t >= 1f)
+                    {
+                        break;
+                    }
+
+                    await UniTask.Yield(PlayerLoopTiming.Update, token);
+                }
+
+                ApplyFlightPose(1f);
+                _isFlying = false;
+            }
+            finally
+            {
+                if (AudioManager.instance != null)
+                {
+                    AudioManager.instance.StopSE(lastFlightIndex, SEType.LastFlight);
+                }
+            }
         }
 
         void ApplyFlightPose(float t)

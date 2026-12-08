@@ -102,6 +102,7 @@ public class EscapeState : StateBase<CrashBrotherController>
         }
 
         Transform ownerTransform = _owner.transform;
+        PlayWalkSeAsync(token).Forget();
         while (true)
         {
             token.ThrowIfCancellationRequested();
@@ -122,6 +123,38 @@ public class EscapeState : StateBase<CrashBrotherController>
             SetPositionOnGround(ownerTransform, next);
             LookAtHorizontal(ownerTransform, destination);
             await UniTask.Yield(PlayerLoopTiming.Update, token);
+        }
+    }
+
+    async UniTaskVoid PlayWalkSeAsync(CancellationToken token)
+    {
+        int walkIndex = 0;
+        try
+        {
+            while (!token.IsCancellationRequested)
+            {
+                if (AudioManager.instance != null)
+                {
+                    AudioManager.instance.PlaySE(SEType.Walk, _owner.transform.position, out walkIndex);
+                }
+
+                await UniTask.Delay(System.TimeSpan.FromSeconds(0.3f), cancellationToken: token);
+
+                if (AudioManager.instance != null)
+                {
+                    AudioManager.instance.StopSE(walkIndex, SEType.Walk);
+                }
+            }
+        }
+        catch (System.OperationCanceledException)
+        {
+        }
+        finally
+        {
+            if (AudioManager.instance != null)
+            {
+                AudioManager.instance.StopSE(walkIndex, SEType.Walk);
+            }
         }
     }
 

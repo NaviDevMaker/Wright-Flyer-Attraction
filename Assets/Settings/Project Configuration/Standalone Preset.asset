@@ -26,14 +26,15 @@ MonoBehaviour:
     probeVolumeBlendStatesCS: {fileID: 0}
   m_RendererFeatures:
   - {fileID: 8100000000000000001}
-  m_RendererFeatureMap: 0100aa9815fb6870
+  - {fileID: 8100000000000000002}
+  m_RendererFeatureMap: 0100aa9815fb68700200aa9815fb6870
   m_UseNativeRenderPass: 0
   xrSystemData: {fileID: 11400000, guid: 60e1133243b97e347b653163a8c01b64, type: 2}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 2
   m_OpaqueLayerMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 4294967102
   m_TransparentLayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -118,3 +119,19 @@ MonoBehaviour:
   m_EdgeBlendShader: {fileID: -6465566751694194690, guid: 134968410aa280f49ada28cb69c64fdc, type: 3}
   m_DepthMaskShader: {fileID: -6465566751694194690, guid: faccf2cc91431be459c0e9ac8ad01d2d, type: 3}
   m_CustomDataShader: {fileID: -6465566751694194690, guid: 1828106f6c57d3849bb4c610a49ade2a, type: 3}
+--- !u!114 &8100000000000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4e8a1d07b2f4e6a9d3c5b7e1f0a2846, type: 3}
+  m_Name: DrawUnoutlinedLayersFeature
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  _layers:
+    serializedVersion: 2
+    m_Bits: 193

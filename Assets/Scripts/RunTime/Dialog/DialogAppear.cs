@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
 using TMPro;
 using Cysharp.Threading.Tasks;
@@ -138,11 +139,54 @@ namespace WrightFliyer.OutoGame.Dialog
             if (_dialogText == null)
                 return;
             _dialogText.text = "";
+            Vector3 position = _dialogObject != null ? _dialogObject.transform.position : transform.position;
+            CancellationTokenSource typingCts = CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken);
+            PlayTypingSeAsync(position, typingCts.Token).Forget();
 
-            foreach (char c in fullText)
+            try
             {
-                _dialogText.text += c;
-                await UniTask.Delay((int)(charInterval * 1000), ignoreTimeScale: true);
+                foreach (char c in fullText)
+                {
+                    _dialogText.text += c;
+                    await UniTask.Delay((int)(charInterval * 1000), ignoreTimeScale: true, cancellationToken: typingCts.Token);
+                }
+            }
+            finally
+            {
+                typingCts.Cancel();
+                typingCts.Dispose();
+            }
+        }
+
+        async UniTaskVoid PlayTypingSeAsync(Vector3 position, CancellationToken token)
+        {
+            int typingIndex = 0;
+            try
+            {
+                while (!token.IsCancellationRequested)
+                {
+                    if (AudioManager.instance != null)
+                    {
+                        AudioManager.instance.PlaySE(SEType.Typing, position, out typingIndex);
+                    }
+
+                    await UniTask.Delay(System.TimeSpan.FromSeconds(0.1f), cancellationToken: token);
+
+                    if (AudioManager.instance != null)
+                    {
+                        AudioManager.instance.StopSE(typingIndex, SEType.Typing);
+                    }
+                }
+            }
+            catch (OperationCanceledException)
+            {
+            }
+            finally
+            {
+                if (AudioManager.instance != null)
+                {
+                    AudioManager.instance.StopSE(typingIndex, SEType.Typing);
+                }
             }
         }
 

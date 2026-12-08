@@ -47,7 +47,9 @@ namespace WrightFliyer.OutoGame.SceneSettting
                 return;
             }
 
-            PrepareActiveScene(SceneManager.GetActiveScene());
+            Scene activeScene = SceneManager.GetActiveScene();
+            PrepareActiveScene(activeScene);
+            PlaySceneBgm(activeScene);
         }
 
         /// <summary>
@@ -82,6 +84,12 @@ namespace WrightFliyer.OutoGame.SceneSettting
 
             RemoveExtraAudioListeners(scene);
 
+            if (AudioSceneLoader.IsAudioScene(scene))
+            {
+                PlaySceneBgm(SceneManager.GetActiveScene());
+                return;
+            }
+
             if (XRSession.IsSessionScene(scene) || EffectSceneLoader.IsEffectScene(scene))
             {
                 return;
@@ -89,6 +97,27 @@ namespace WrightFliyer.OutoGame.SceneSettting
 
             SetupManagers();
             PrepareActiveScene(scene);
+            PlaySceneBgm(scene);
+        }
+
+        protected virtual void PlaySceneBgm(Scene scene)
+        {
+            if (AudioManager.instance == null)
+            {
+                return;
+            }
+
+            bool playWind = scene.name == SceneNames.CrashScene.ToString()
+                || scene.name == SceneNames.LastFlightScene.ToString()
+                || scene.name == SceneNames.SucessScene1.ToString()
+                || scene.name == SceneNames.FirstFlyScene.ToString();
+            if (playWind)
+            {
+                AudioManager.instance.PlayBGM(BGMType.Wind);
+                return;
+            }
+
+            AudioManager.instance.StopBGM(BGMType.Wind);
         }
 
         void RemoveExtraAudioListeners(Scene scene)

@@ -6,13 +6,14 @@ public class AudioManager : SingletonMonoBehaviour<AudioManager>
 {
     const int SeSourceCount = 10;
     const float BgmSpatialBlend = 0f;
-    const float SeSpatialBlend = 0.35f;
 
     [SerializeField] SEDatabase _seDatabase;
     [SerializeField] BGMDatabase _bgmDatabase;
 
     readonly List<AudioSource> _seSources = new();
     readonly List<AudioSource> _bgmSources = new();
+    readonly Dictionary<int, AudioSource> _playingSeSources = new();
+    readonly Dictionary<int, SEType> _playingSeTypes = new();
 
     BGMType _playingBgm;
     bool _hasPlayingBgm;
@@ -31,14 +32,16 @@ public class AudioManager : SingletonMonoBehaviour<AudioManager>
     void Initialize()
     {
         _bgmSources.Add(CreateSource("BGM", BgmSpatialBlend));
+        float seSpatialBlend = _seDatabase != null ? _seDatabase.SpatialBlend : 0f;
         for (int i = 0; i < SeSourceCount; i++)
         {
-            _seSources.Add(CreateSource($"SE{i}", SeSpatialBlend));
+            _seSources.Add(CreateSource($"SE{i}", seSpatialBlend));
         }
     }
 
-    public void PlaySE(SEType type, Vector3 position)
+    public void PlaySE(SEType type, Vector3 position, out int index)
     {
+        index = 0;
         if (_seDatabase == null)
         {
             Debug.LogWarning("[AudioManager] SEDatabaseがありません。", this);
@@ -53,11 +56,45 @@ public class AudioManager : SingletonMonoBehaviour<AudioManager>
 
         AudioSource source = FindIdleSeSource();
         source.transform.position = position;
-        source.spatialBlend = SeSpatialBlend;
+        source.spatialBlend = _seDatabase.SpatialBlend;
         source.clip = clip;
         source.pitch = _seDatabase.GetSpeed(type);
-        source.loop = false;
+        source.volume = _seDatabase.GetVolume(type);
+        source.loop = _seDatabase.GetIsLoop(type);
         source.Play();
+
+        index = source.GetInstanceID();
+        _playingSeSources[index] = source;
+        _playingSeTypes[index] = type;
+    }
+
+    public void StopSE(int index, SEType type)
+    {
+        if (!_playingSeTypes.TryGetValue(index, out SEType playingType) || playingType != type)
+        {
+            return;
+        }
+
+        if (_playingSeSources.TryGetValue(index, out AudioSource source) && source != null)
+        {
+            source.Stop();
+        }
+
+        _playingSeSources.Remove(index);
+        _playingSeTypes.Remove(index);
+    }
+
+    public void SetSEPosition(int index, SEType type, Vector3 position)
+    {
+        if (!_playingSeTypes.TryGetValue(index, out SEType playingType) || playingType != type)
+        {
+            return;
+        }
+
+        if (_playingSeSources.TryGetValue(index, out AudioSource source) && source != null)
+        {
+            source.transform.position = position;
+        }
     }
 
     public void PlayBGM(BGMType type)
@@ -78,6 +115,7 @@ public class AudioManager : SingletonMonoBehaviour<AudioManager>
         source.spatialBlend = BgmSpatialBlend;
         source.clip = clip;
         source.pitch = _bgmDatabase.GetSpeed(type);
+        source.volume = _bgmDatabase.GetVolume(type);
         source.loop = _bgmDatabase.GetIsLoop(type);
         source.Play();
         _playingBgm = type;
@@ -106,7 +144,8 @@ public class AudioManager : SingletonMonoBehaviour<AudioManager>
             }
         }
 
-        AudioSource created = CreateSource($"SE{_seSources.Count}", SeSpatialBlend);
+        float seSpatialBlend = _seDatabase != null ? _seDatabase.SpatialBlend : 0f;
+        AudioSource created = CreateSource($"SE{_seSources.Count}", seSpatialBlend);
         _seSources.Add(created);
         return created;
     }

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56603d675cea6ba41ae694cb3d5a2037, type: 3}
+  m_Name: SEDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::SEDatabase
+  _dataList:
+  - {fileID: 11400000, guid: 7c1e9a4b2d6f4e8a9b0c1d2e3f4a5b6c, type: 2}
+  - {fileID: 11400000, guid: 8d2f0b5c3e704f9b0c1d2e3f4a5b6c7d, type: 2}
+  - {fileID: 11400000, guid: 9e301c6d4f8150ac1d2e3f4a5b6c7d8e, type: 2}
+  - {fileID: 11400000, guid: af412d7e509261bd2e3f4a5b6c7d8e9f, type: 2}
+  - {fileID: 11400000, guid: b0523e8f61a372ce3f4a5b6c7d8e9f0a, type: 2}
+  - {fileID: 11400000, guid: 030d02d961c457b45ab09cfc1af59ea4, type: 2}
+  _spatialBlend: 0

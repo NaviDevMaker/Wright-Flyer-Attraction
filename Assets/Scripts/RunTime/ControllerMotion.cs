@@ -88,29 +88,71 @@ public class ControllerMotion
         side.Normalize();
         float keepDistance = Mathf.Max(stopDistance, 0f);
         SetWalking(animator, walkParameter, true);
-        while (!token.IsCancellationRequested)
+        CancellationTokenSource seCts = CancellationTokenSource.CreateLinkedTokenSource(token);
+        PlayWalkSeAsync(self, seCts.Token).Forget();
+        try
         {
-            Vector3 stopPoint = Flat(player.position) + side * keepDistance;
-            stopPoint.y = self.position.y;
-            Vector3 toStop = stopPoint - self.position;
-            toStop.y = 0f;
-            float remaining = toStop.magnitude;
-            FaceHorizontal(self, stopPoint);
-            if (remaining <= 0.01f || moveSpeed <= 0f)
+            while (!token.IsCancellationRequested)
             {
-                PlaceOnGround(self, stopPoint);
-                break;
-            }
+                Vector3 stopPoint = Flat(player.position) + side * keepDistance;
+                stopPoint.y = self.position.y;
+                Vector3 toStop = stopPoint - self.position;
+                toStop.y = 0f;
+                float remaining = toStop.magnitude;
+                FaceHorizontal(self, stopPoint);
+                if (remaining <= 0.01f || moveSpeed <= 0f)
+                {
+                    PlaceOnGround(self, stopPoint);
+                    break;
+                }
 
-            float travel = Mathf.Min(moveSpeed * Time.deltaTime, remaining);
-            Vector3 next = self.position + toStop / remaining * travel;
-            next.y = self.position.y;
-            PlaceOnGround(self, next);
-            await UniTask.Yield(PlayerLoopTiming.Update, token);
+                float travel = Mathf.Min(moveSpeed * Time.deltaTime, remaining);
+                Vector3 next = self.position + toStop / remaining * travel;
+                next.y = self.position.y;
+                PlaceOnGround(self, next);
+                await UniTask.Yield(PlayerLoopTiming.Update, token);
+            }
+        }
+        finally
+        {
+            seCts.Cancel();
+            seCts.Dispose();
         }
 
         FaceHorizontal(self, player.position);
         SetWalking(animator, walkParameter, false);
+    }
+
+    static async UniTaskVoid PlayWalkSeAsync(Transform self, CancellationToken token)
+    {
+        int walkIndex = 0;
+        try
+        {
+            while (!token.IsCancellationRequested && self != null)
+            {
+                if (AudioManager.instance != null)
+                {
+                    AudioManager.instance.PlaySE(SEType.Walk, self.position, out walkIndex);
+                }
+
+                await UniTask.Delay(System.TimeSpan.FromSeconds(0.3f), cancellationToken: token);
+
+                if (AudioManager.instance != null)
+                {
+                    AudioManager.instance.StopSE(walkIndex, SEType.Walk);
+                }
+            }
+        }
+        catch (System.OperationCanceledException)
+        {
+        }
+        finally
+        {
+            if (AudioManager.instance != null)
+            {
+                AudioManager.instance.StopSE(walkIndex, SEType.Walk);
+            }
+        }
     }
 
     static Vector3 Flat(Vector3 position)

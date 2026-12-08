@@ -35,9 +35,42 @@ public class ConversationState : StateBase<BrotherController>
         }
 
         _isConversationRunning = true;
+        PlayWalkSeAsync(token).Forget();
         await DialogManager.instance.ShowDialog(DialogStep.Step1);
         token.ThrowIfCancellationRequested();
         await SceneTransitioner.instance.TransitionAsync(SceneNames.FirstFlyScene);
+    }
+
+    async UniTaskVoid PlayWalkSeAsync(CancellationToken token)
+    {
+        int walkIndex = 0;
+        try
+        {
+            while (!token.IsCancellationRequested)
+            {
+                if (AudioManager.instance != null)
+                {
+                    AudioManager.instance.PlaySE(SEType.Walk, _owner.transform.position, out walkIndex);
+                }
+
+                await UniTask.Delay(System.TimeSpan.FromSeconds(0.3f), cancellationToken: token);
+
+                if (AudioManager.instance != null)
+                {
+                    AudioManager.instance.StopSE(walkIndex, SEType.Walk);
+                }
+            }
+        }
+        catch (System.OperationCanceledException)
+        {
+        }
+        finally
+        {
+            if (AudioManager.instance != null)
+            {
+                AudioManager.instance.StopSE(walkIndex, SEType.Walk);
+            }
+        }
     }
 
     private void CancelRoutine()

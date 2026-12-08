@@ -1,3 +1,5 @@
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 public class AutoFlightPlane : MonoBehaviour
@@ -33,6 +35,7 @@ public class AutoFlightPlane : MonoBehaviour
     AdverseYawState _adverseYawState;
     TurningState _turningState;
     StateBase<AutoFlightPlane> _currentState;
+    bool _startedGriderSe;
 
     public FlightArea Area => _area;
     public Vector3 TargetPoint { get; private set; }
@@ -77,6 +80,49 @@ public class AutoFlightPlane : MonoBehaviour
         transform.position = position;
         SetRandomTarget();
         ChangeState(_flyingState);
+        if (!_startedGriderSe)
+        {
+            _startedGriderSe = true;
+            PlayGriderSeAsync(transform, destroyCancellationToken).Forget();
+        }
+    }
+
+    async UniTaskVoid PlayGriderSeAsync(Transform target, CancellationToken token)
+    {
+        int griderIndex = 0;
+        try
+        {
+            while (!token.IsCancellationRequested && target != null && AudioManager.instance == null)
+            {
+                await UniTask.Yield(PlayerLoopTiming.Update, token);
+            }
+
+            if (token.IsCancellationRequested || target == null || AudioManager.instance == null)
+            {
+                return;
+            }
+
+            AudioManager.instance.PlaySE(SEType.Grider, target.position, out griderIndex);
+            while (!token.IsCancellationRequested && target != null)
+            {
+                if (AudioManager.instance != null)
+                {
+                    AudioManager.instance.SetSEPosition(griderIndex, SEType.Grider, target.position);
+                }
+
+                await UniTask.Yield(PlayerLoopTiming.Update, token);
+            }
+        }
+        catch (System.OperationCanceledException)
+        {
+        }
+        finally
+        {
+            if (AudioManager.instance != null)
+            {
+                AudioManager.instance.StopSE(griderIndex, SEType.Grider);
+            }
+        }
     }
 
     void Update()

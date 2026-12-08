@@ -32,6 +32,7 @@ public class MoveToPlayerState : StateBase<BrotherController>
     private async UniTaskVoid WaitAndChangeAsync(CancellationToken token)
     {
         _owner.PlayWalk();
+        PlayWalkSeAsync(token).Forget();
         await MoveToPlayer(token);
         await RotateToPlayerFoward(token);
         _owner.ChangeState(_owner.ConversationState);
@@ -73,6 +74,38 @@ public class MoveToPlayerState : StateBase<BrotherController>
 
         SetPositionOnGround(ownerTransform, destination);
         LookAtHorizontal(ownerTransform, destination);
+    }
+
+    async UniTaskVoid PlayWalkSeAsync(CancellationToken token)
+    {
+        int walkIndex = 0;
+        try
+        {
+            while (!token.IsCancellationRequested)
+            {
+                if (AudioManager.instance != null)
+                {
+                    AudioManager.instance.PlaySE(SEType.Walk, _owner.transform.position, out walkIndex);
+                }
+
+                await UniTask.Delay(System.TimeSpan.FromSeconds(0.3f), cancellationToken: token);
+
+                if (AudioManager.instance != null)
+                {
+                    AudioManager.instance.StopSE(walkIndex, SEType.Walk);
+                }
+            }
+        }
+        catch (System.OperationCanceledException)
+        {
+        }
+        finally
+        {
+            if (AudioManager.instance != null)
+            {
+                AudioManager.instance.StopSE(walkIndex, SEType.Walk);
+            }
+        }
     }
 
     async UniTask RotateToPlayerFoward(CancellationToken token)

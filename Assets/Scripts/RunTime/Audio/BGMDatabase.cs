@@ -2,6 +2,7 @@ using UnityEngine;
 
 public enum BGMType
 {
+    Wind,
 }
 
 [CreateAssetMenu(fileName = "BGMDatabase", menuName = "Audio/BGMDatabase")]
@@ -17,18 +18,6 @@ public class BGMDatabase : AudioBaseDatabase<BGMData, BGMType>
         }
 
         return data.Clip;
-    }
-
-    public bool GetIsLoop(BGMType type)
-    {
-        BGMData data = Find(type);
-        if (data == null)
-        {
-            Debug.LogWarning($"[BGMDatabase] {type} のデータがありません。", this);
-            return false;
-        }
-
-        return data.IsLoop;
     }
 
     protected override bool Matches(BGMData data, BGMType type)

@@ -32,4 +32,28 @@ public abstract class AudioBaseDatabase<TData, TType> : ScriptableObject where T
 
         return data.Speed;
     }
+
+    public float GetVolume(TType type)
+    {
+        TData data = Find(type);
+        if (data == null)
+        {
+            Debug.LogWarning($"[{GetType().Name}] {type} のデータがありません。", this);
+            return 1f;
+        }
+
+        return data.Volume;
+    }
+
+    public bool GetIsLoop(TType type)
+    {
+        TData data = Find(type);
+        if (data == null)
+        {
+            Debug.LogWarning($"[{GetType().Name}] {type} のデータがありません。", this);
+            return false;
+        }
+
+        return data.IsLoop;
+    }
 }

@@ -1,3 +1,5 @@
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Splines;
@@ -21,6 +23,7 @@ public class GriderController : MonoBehaviour
     float _elapsedTime;
 
     SplineAutoDolly.FixedSpeed _autoDolly;
+    bool _startedGriderSe;
     private void Awake()
     {
         Initialize();
@@ -36,6 +39,11 @@ public class GriderController : MonoBehaviour
     {
         RefreshCurrentNormalizedPos();
         if (!_isActivatedCart) return;
+        if (!_startedGriderSe)
+        {
+            _startedGriderSe = true;
+            PlayGriderSeAsync(transform, destroyCancellationToken).Forget();
+        }
         _elapsedTime += Time.deltaTime;
         if (CanChangeSpeed() && _elapsedTime >= _changeSpeedInterval)
         {
@@ -111,6 +119,44 @@ public class GriderController : MonoBehaviour
         var currentPos = _griderCart.SplinePosition;
         return currentPos >= _normalizedPos;
     }
+    async UniTaskVoid PlayGriderSeAsync(Transform target, CancellationToken token)
+    {
+        int griderIndex = 0;
+        try
+        {
+            while (!token.IsCancellationRequested && target != null && AudioManager.instance == null)
+            {
+                await UniTask.Yield(PlayerLoopTiming.Update, token);
+            }
+
+            if (token.IsCancellationRequested || target == null || AudioManager.instance == null)
+            {
+                return;
+            }
+
+            AudioManager.instance.PlaySE(SEType.Grider, target.position, out griderIndex);
+            while (!token.IsCancellationRequested && target != null)
+            {
+                if (AudioManager.instance != null)
+                {
+                    AudioManager.instance.SetSEPosition(griderIndex, SEType.Grider, target.position);
+                }
+
+                await UniTask.Yield(PlayerLoopTiming.Update, token);
+            }
+        }
+        catch (System.OperationCanceledException)
+        {
+        }
+        finally
+        {
+            if (AudioManager.instance != null)
+            {
+                AudioManager.instance.StopSE(griderIndex, SEType.Grider);
+            }
+        }
+    }
+
     void SetRandomCartSpeed()
     {
         var randomSpeed = Mathf.Max(Random.Range(_minSpeed, _maxSpeed),0f);     

@@ -2,11 +2,21 @@ using UnityEngine;
 
 public enum SEType
 {
+    Walk,
+    Creating,
+    Typing,
+    LastFlight,
+    Grider,
+    Completed
 }
 
 [CreateAssetMenu(fileName = "SEDatabase", menuName = "Audio/SEDatabase")]
 public class SEDatabase : AudioBaseDatabase<SEData, SEType>
 {
+    [SerializeField, Range(0f, 1f)] float _spatialBlend = 0.35f;
+
+    public float SpatialBlend => _spatialBlend;
+
     public AudioClip GetClip(SEType type)
     {
         SEData data = Find(type);

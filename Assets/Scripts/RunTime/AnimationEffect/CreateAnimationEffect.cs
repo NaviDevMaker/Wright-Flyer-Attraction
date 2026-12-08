@@ -24,6 +24,12 @@ public class CreateAnimationEffect : AnimationEffectBase
         }
 
         _playingAnimations[set.Index] = instance;
+        Vector3 completedPosition = instance.transform.position;
+        int creatingIndex = 0;
+        if (AudioManager.instance != null)
+        {
+            AudioManager.instance.PlaySE(SEType.Creating, instance.transform.position, out creatingIndex);
+        }
 
         try
         {
@@ -55,9 +61,37 @@ public class CreateAnimationEffect : AnimationEffectBase
         }
         finally
         {
+            if (AudioManager.instance != null)
+            {
+                AudioManager.instance.StopSE(creatingIndex, SEType.Creating);
+            }
+
             if (!set.IsLoop)
             {
                 StopAnimationEffect(new StopAnimationEffectSet { Index = set.Index });
+            }
+        }
+
+        PlayCompletedSeAsync(completedPosition).Forget();
+    }
+
+    async UniTaskVoid PlayCompletedSeAsync(Vector3 position)
+    {
+        int completedIndex = 0;
+        try
+        {
+            if (AudioManager.instance != null)
+            {
+                AudioManager.instance.PlaySE(SEType.Completed, position, out completedIndex);
+            }
+
+            await UniTask.Delay(System.TimeSpan.FromSeconds(3f));
+        }
+        finally
+        {
+            if (AudioManager.instance != null)
+            {
+                AudioManager.instance.StopSE(completedIndex, SEType.Completed);
             }
         }
     }
