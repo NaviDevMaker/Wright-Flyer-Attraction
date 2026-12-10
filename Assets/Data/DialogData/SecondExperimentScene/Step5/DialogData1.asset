@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 349fcd9ce2a0f194da94292f3ebaf67c, type: 3}
+  m_Name: DialogData1
+  m_EditorClassIdentifier: Assembly-CSharp::WrightFliyer.OutoGame.Dialog.DialogData
+  Name: 1
+  Description: "\u4FE1\u3058\u3089\u308C\u306A\u3044\u2026\u2026\uFF01\u30EA\u30EA\u30A8\u30F3\u30BF\u30FC\u30EB\u306E\u30C7\u30FC\u30BF\u306A\u3093\u3066\u304A\u8A71\u306B\u306A\u3089\u306A\u3044\u304F\u3089\u3044\u3001\u3053\u306E\u7FFC\u306F\u98A8\u3092\u63B4\u3093\u3067\u3044\u308B\uFF01\u50D5\u305F\u3061\u306E\u8A08\u7B97\u306F\u6B63\u3057\u304B\u3063\u305F\u3093\u3060\uFF01"
+  Index: 0

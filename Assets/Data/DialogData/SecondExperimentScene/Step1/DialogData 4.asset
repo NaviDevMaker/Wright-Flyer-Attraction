@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: DialogData 4
   m_EditorClassIdentifier: Assembly-CSharp::WrightFliyer.OutoGame.Dialog.DialogData
   Name: 2
-  Description: "\u3053\u308C\u304C200\u500B\u306E\u5B9F\u9A13\u304B\u3089\u5C0E\u304D\u51FA\u3055\u308C\u305F\u9EC4\u91D1\u306E\u7FFC\u304B\uFF01"
+  Description: "\u307E\u3060\u307E\u3060\u304B..."
   Index: 0
