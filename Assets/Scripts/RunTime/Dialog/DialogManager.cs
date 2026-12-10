@@ -47,6 +47,7 @@ namespace WrightFliyer.OutoGame.Dialog
 
             if (CurrentDialogAppear != null)
             {
+                CurrentDialogAppear.ClearTexts();
                 await CurrentDialogAppear.ShowAsync(step, isAuto);
             }
             else

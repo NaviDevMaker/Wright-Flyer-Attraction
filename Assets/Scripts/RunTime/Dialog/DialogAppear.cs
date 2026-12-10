@@ -193,12 +193,24 @@ namespace WrightFliyer.OutoGame.Dialog
         /// <summary>
         /// 外部からダイアログUIを強制終了したい時
         /// </summary>
+        public void ClearTexts()
+        {
+            if (_dialogText != null)
+            {
+                _dialogText.text = "";
+            }
+
+            if (_nameText != null)
+            {
+                _nameText.text = "";
+            }
+        }
+
         public void Hide()
         {
             isDialogActive = false;
             if (_dialogObject != null) _dialogObject.SetActive(false);
-            if (_dialogText != null) _dialogText.text = "";
-            if (_nameText != null) _nameText.text = "";
+            ClearTexts();
         }
     }
 }

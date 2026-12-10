@@ -84,7 +84,7 @@ public class SecondExperimentManager : MonoBehaviour
             return;
         }
 
-        await DialogManager.instance.ShowDialog(DialogStep.Step4);
+        await DialogManager.instance.ShowDialog(DialogStep.Step1);
         if (this == null)
         {
             return;
@@ -153,7 +153,7 @@ public class SecondExperimentManager : MonoBehaviour
         }
         else
         {
-            await DialogManager.instance.ShowDialog(DialogStep.Step5);
+            await DialogManager.instance.ShowDialog(DialogStep.Step2);
         }
 
         if (this == null)

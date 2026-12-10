@@ -4,7 +4,7 @@ using WrightFliyer.OutoGame.Dialog;
 
 public class ConversationState : StateBase<BrotherController>
 {
-    private bool _isConversationRunning;
+    private static bool _isConversationRunning;
     private CancellationTokenSource _cts;
 
     public ConversationState(BrotherController owner) : base(owner)
@@ -15,7 +15,8 @@ public class ConversationState : StateBase<BrotherController>
     {
         CancelRoutine();
         _cts = CancellationTokenSource.CreateLinkedTokenSource(_owner.destroyCancellationToken);
-        RunConversationAsync(_cts.Token).Forget();
+        Run(_cts.Token);
+        ConversationAsync().Forget();
     }
 
     public override void OnExit()
@@ -27,7 +28,7 @@ public class ConversationState : StateBase<BrotherController>
     {
     }
 
-    private async UniTaskVoid RunConversationAsync(CancellationToken token)
+    private async UniTaskVoid ConversationAsync()
     {
         if (_isConversationRunning)
         {
@@ -35,12 +36,14 @@ public class ConversationState : StateBase<BrotherController>
         }
 
         _isConversationRunning = true;
-        PlayWalkSeAsync(token).Forget();
         await DialogManager.instance.ShowDialog(DialogStep.Step1);
-        token.ThrowIfCancellationRequested();
         await SceneTransitioner.instance.TransitionAsync(SceneNames.FirstFlyScene);
     }
 
+    void Run(CancellationToken token)
+    {
+        PlayWalkSeAsync(token).Forget();
+    }
     async UniTaskVoid PlayWalkSeAsync(CancellationToken token)
     {
         int walkIndex = 0;

@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &307393584440324645
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3688605818379598747}
+  - component: {fileID: 4914027491361095374}
+  m_Layer: 0
+  m_Name: DialogAppear
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3688605818379598747
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 307393584440324645}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -434.875, y: -207.62498, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4914027491361095374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 307393584440324645}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dc141775391ed34f9860bf8b244f6d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WrightFliyer.OutoGame.Dialog.DialogAppear
+  dialogDataListByStep:
+  - {fileID: 11400000, guid: c1255c797d5f2134e91049bf8f7401ac, type: 2}
+  - {fileID: 11400000, guid: 371a24ed5d27c1245af0e08913840ec7, type: 2}
+  - {fileID: 11400000, guid: 8b4fb55aaad2c114e8ae8486ed75c49f, type: 2}
+  - {fileID: 11400000, guid: 68d453246d53ae845a61423453a4f0a0, type: 2}
+  - {fileID: 11400000, guid: 066776f85668fb741825f3712740592e, type: 2}
+  _dialogObject: {fileID: 0}
+  _dialogText: {fileID: 0}
+  _nameText: {fileID: 0}
+  charInterval: 0.05

@@ -13,11 +13,6 @@ namespace WrightFliyer.InGame.LastFlight
 
         public void SetGrider(Transform grider)
         {
-            if (_wilburController != null)
-            {
-                _wilburController.SetGrider(grider);
-            }
-
             if (_oliverController != null)
             {
                 _oliverController.SetGrider(grider);
@@ -95,11 +90,6 @@ namespace WrightFliyer.InGame.LastFlight
 
         public void StopLookAtGrider()
         {
-            if (_wilburController != null)
-            {
-                _wilburController.StopLookAtGrider();
-            }
-
             if (_oliverController != null)
             {
                 _oliverController.StopLookAtGrider();

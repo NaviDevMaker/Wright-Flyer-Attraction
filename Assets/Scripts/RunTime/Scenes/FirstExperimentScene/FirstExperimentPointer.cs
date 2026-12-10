@@ -16,10 +16,11 @@ public class FirstExperimentPointer : PointBase
     UnityAction<FirstExperimentPointer> _onSelected;
     [field:SerializeField] public FirstExperimentType _type;
     [SerializeField] float _effectDuration;
-    bool _isProccessingEvent = false;
+    static bool _isProccessingEvent = false;
     public void Intialize(UnityAction<FirstExperimentPointer> onSelected)
     {
         _onSelected = onSelected;
+        _isProccessingEvent = false;
     }
 
     protected override void OnSelectEntered(SelectEnterEventArgs args)

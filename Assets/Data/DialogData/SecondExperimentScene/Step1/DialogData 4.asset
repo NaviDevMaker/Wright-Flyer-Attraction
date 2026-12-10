@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 349fcd9ce2a0f194da94292f3ebaf67c, type: 3}
   m_Name: DialogData 4
   m_EditorClassIdentifier: Assembly-CSharp::WrightFliyer.OutoGame.Dialog.DialogData
-  Name: 1
-  Description: adafafajfahjakjfkdajajdajkda
+  Name: 2
+  Description: "\u3053\u308C\u304C200\u500B\u306E\u5B9F\u9A13\u304B\u3089\u5C0E\u304D\u51FA\u3055\u308C\u305F\u9EC4\u91D1\u306E\u7FFC\u304B\uFF01"
   Index: 0
