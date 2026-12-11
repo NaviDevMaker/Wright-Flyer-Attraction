@@ -204,6 +204,7 @@ public class SceneTransitioner : SingletonMonoBehaviour<SceneTransitioner>
 
                 modality.enabled = false;
                 modality.enabled = true;
+                RestoreCameraHeight(modality.transform);
                 if (modality.leftController != null)
                 {
                     modality.leftController.SetActive(true);
@@ -215,6 +216,27 @@ public class SceneTransitioner : SingletonMonoBehaviour<SceneTransitioner>
                 }
             }
         }
+    }
+
+    static void RestoreCameraHeight(Transform modalityTransform)
+    {
+        XROrigin origin = modalityTransform.GetComponentInParent<XROrigin>();
+        if (origin == null || origin.CameraFloorOffsetObject == null)
+        {
+            return;
+        }
+
+        origin.RequestedTrackingOriginMode = XROrigin.TrackingOriginMode.Device;
+        float height = origin.CameraYOffset;
+        if (height < 0.01f)
+        {
+            height = 1.36144f;
+        }
+
+        Transform offset = origin.CameraFloorOffsetObject.transform;
+        Vector3 local = offset.localPosition;
+        local.y = height;
+        offset.localPosition = local;
     }
 
     static bool IsPersistentScene(Scene scene)

@@ -218,10 +218,8 @@ public class XROriginSetup : SingletonMonoBehaviour<XROriginSetup>
         }
 
         Transform camera = origin.Camera.transform;
-        float headHeight = camera.position.y - origin.transform.position.y;
-        Vector3 cameraPosition = startPos;
-        cameraPosition.y += headHeight;
-        Vector3 delta = cameraPosition - camera.position;
+        Vector3 delta = startPos - camera.position;
+        delta.y = 0f;
         Transform offset = origin.CameraFloorOffsetObject != null
             ? origin.CameraFloorOffsetObject.transform
             : camera;
