@@ -998,7 +998,7 @@ MonoBehaviour:
   - <SceneNames>k__BackingField: 0
     <StartPos>k__BackingField: {x: 0, y: 0, z: -11.5}
     <IsSetuped>k__BackingField: 1
-  _loadSimulator: 1
+  _loadSimulator: 0
 --- !u!1001 &116512372
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1969,7 +1969,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1767192439, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_CullingMask.m_Bits
-      value: 1073741911
+      value: 1073741943
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503725, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_Name
@@ -2704,7 +2704,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WrightFliyer.OutoGame.Dialog.DialogAppear
   dialogDataListByStep:
-  - {fileID: 11400000, guid: f0975d1e8d66dc1409678ae85ec69ba7, type: 2}
+  - {fileID: 11400000, guid: b5a3f242c18e8aa40b56f516a74fecb8, type: 2}
   _dialogObject: {fileID: 497286026}
   _dialogText: {fileID: 411419358}
   _nameText: {fileID: 456347762}
@@ -3819,7 +3819,7 @@ MeshFilter:
 --- !u!1001 &835835667
 PrefabInstance:
   m_ObjectHideFlags: 0
-    serializedVersion: 2
+  serializedVersion: 2
   m_Modification:
     serializedVersion: 3
     m_TransformParent: {fileID: 1213777285}
@@ -3924,7 +3924,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 843541708}
-    serializedVersion: 2
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 7, y: 0, z: 29.7}
   m_LocalScale: {x: 0.6898311, y: 2.79, z: 2.79}
@@ -7991,6 +7991,7 @@ MonoBehaviour:
   _dialogUIs: {fileID: 497286026}
   _dialogText: {fileID: 411419358}
   _nameText: {fileID: 456347762}
+  _planeDis: 1
 --- !u!4 &1940214295
 Transform:
   m_ObjectHideFlags: 0

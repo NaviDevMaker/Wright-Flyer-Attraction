@@ -14,7 +14,7 @@ namespace WrightFliyer.OutoGame.Dialog
         [SerializeField] GameObject _dialogUIs;
         [SerializeField] TMP_Text _dialogText;
         [SerializeField] TMP_Text _nameText;
-
+        [SerializeField] float _planeDis;
         public Canvas DialogCanvas => _dialogCanvas;
         /// <summary>
         /// 現在アクティブなDialogAppear
@@ -34,6 +34,7 @@ namespace WrightFliyer.OutoGame.Dialog
 
             if (_dialogCanvas == null) throw new System.Exception("The canvas does't exist!!");
             DontDestroyOnLoad(_dialogCanvas.gameObject);
+            _dialogCanvas.planeDistance = _planeDis;
         }
         /// <summary>
         /// DialogAppearのShowメソッドを呼び出す。ダイアログ終了まで待機する。
