@@ -11,13 +11,14 @@ public static class XRSession
     public const string SimulatorSceneName = "XRSimulatorScene";
 
     static readonly List<Action> _ready = new();
-    static bool _originLoading;
     static bool _simulatorLoading;
+    static Scene _gameplayScene;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Boot()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
+        _gameplayScene = SceneManager.GetActiveScene();
         EnsureLoaded();
     }
 
@@ -47,22 +48,17 @@ public static class XRSession
     {
         if (IsSessionScene(scene))
         {
+            ActivateSceneOrigin();
             return;
         }
 
+        _gameplayScene = scene;
         EnsureLoaded();
     }
 
     static void EnsureLoaded()
     {
-        DestroyOutsiderOrigins();
-
-        if (!IsLoaded(OriginSceneName))
-        {
-            Request(OriginSceneName, ref _originLoading);
-            return;
-        }
-
+        ActivateSceneOrigin();
         EnsureFallRescue();
 
         if (ShouldLoadSimulator())
@@ -78,20 +74,73 @@ public static class XRSession
         TryFinish();
     }
 
-    static void DestroyOutsiderOrigins()
+    public static XROrigin CurrentOrigin()
     {
+        XROrigin origin = FindOrigin(_gameplayScene);
+        if (origin != null)
+        {
+            return origin;
+        }
+
         var origins = UnityEngine.Object.FindObjectsByType<XROrigin>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         for (int i = 0; i < origins.Length; i++)
         {
-            if (origins[i] == null || origins[i].gameObject.scene.name == OriginSceneName)
+            if (origins[i] == null || !IsGameplayOrigin(origins[i]))
             {
                 continue;
             }
 
-            var originObject = origins[i].gameObject;
-            originObject.SetActive(false);
-            UnityEngine.Object.DestroyImmediate(originObject);
+            return origins[i];
         }
+
+        return null;
+    }
+
+    static void ActivateSceneOrigin()
+    {
+        var origins = UnityEngine.Object.FindObjectsByType<XROrigin>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        for (int i = 0; i < origins.Length; i++)
+        {
+            XROrigin origin = origins[i];
+            if (origin == null)
+            {
+                continue;
+            }
+
+            bool keep = IsGameplayOrigin(origin) && origin.gameObject.scene == _gameplayScene;
+            if (origin.gameObject.activeSelf != keep)
+            {
+                origin.gameObject.SetActive(keep);
+            }
+        }
+    }
+
+    static bool IsGameplayOrigin(XROrigin origin)
+    {
+        string sceneName = origin.gameObject.scene.name;
+        return sceneName != OriginSceneName
+            && sceneName != SimulatorSceneName
+            && sceneName != "DontDestroyOnLoad";
+    }
+
+    static XROrigin FindOrigin(Scene scene)
+    {
+        if (!scene.IsValid() || !scene.isLoaded)
+        {
+            return null;
+        }
+
+        var roots = scene.GetRootGameObjects();
+        for (int i = 0; i < roots.Length; i++)
+        {
+            var origin = roots[i].GetComponentInChildren<XROrigin>(true);
+            if (origin != null)
+            {
+                return origin;
+            }
+        }
+
+        return null;
     }
 
     static void Request(string sceneName, ref bool loading)
@@ -118,21 +167,7 @@ public static class XRSession
 
         operation.completed += _ =>
         {
-            if (sceneName == OriginSceneName)
-            {
-                _originLoading = false;
-            }
-            else
-            {
-                _simulatorLoading = false;
-            }
-
-            if (!IsLoaded(sceneName))
-            {
-                EnsureLoaded();
-                return;
-            }
-
+            _simulatorLoading = false;
             EnsureLoaded();
             TryFinish();
         };
@@ -145,7 +180,7 @@ public static class XRSession
             return;
         }
 
-        RemoveOutsiders();
+        ActivateSceneOrigin();
         EnsureFallRescue();
         if (_ready.Count == 0)
         {
@@ -171,7 +206,7 @@ public static class XRSession
 
     static bool IsSessionReady()
     {
-        if (!IsLoaded(OriginSceneName))
+        if (CurrentOrigin() == null)
         {
             return false;
         }
@@ -192,11 +227,7 @@ public static class XRSession
 
     static void RemoveOutsiders()
     {
-        var origins = UnityEngine.Object.FindObjectsByType<XROrigin>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-        for (int i = 0; i < origins.Length; i++)
-        {
-            RemoveIfOutside(origins[i], OriginSceneName);
-        }
+        ActivateSceneOrigin();
 
         var simulators = UnityEngine.Object.FindObjectsByType<XRInteractionSimulator>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         XRInteractionSimulator keeper = null;
@@ -242,12 +273,7 @@ public static class XRSession
 
     static void EnsureFallRescue()
     {
-        if (XROriginProvider.instance == null)
-        {
-            return;
-        }
-
-        XROrigin origin = XROriginProvider.instance.Origin;
+        XROrigin origin = CurrentOrigin();
         if (origin == null)
         {
             return;
@@ -259,16 +285,5 @@ public static class XRSession
         }
 
         origin.gameObject.AddComponent<FallRescue>();
-    }
-
-    static void RemoveIfOutside(Component component, string sceneName)
-    {
-        if (component == null || component.gameObject.scene.name == sceneName)
-        {
-            return;
-        }
-
-        component.gameObject.SetActive(false);
-        UnityEngine.Object.DestroyImmediate(component.gameObject);
     }
 }
