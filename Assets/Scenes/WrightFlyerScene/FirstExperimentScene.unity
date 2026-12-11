@@ -2691,7 +2691,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
-    serializedVersion: 3
+  serializedVersion: 3
     m_TransformParent: {fileID: 1131853113}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 773342ae5b121b04abdcf148a2b1c042, type: 3}
@@ -3864,9 +3864,9 @@ Transform:
 --- !u!1001 &2050855127
 PrefabInstance:
   m_ObjectHideFlags: 0
-  serializedVersion: 2
+    serializedVersion: 2
   m_Modification:
-    serializedVersion: 3
+  serializedVersion: 3
     m_TransformParent: {fileID: 1131853113}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: c5da7037ccb325640aeecc1970cad661, type: 3}

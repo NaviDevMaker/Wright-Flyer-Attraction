@@ -155,6 +155,7 @@ namespace WrightFliyer.OutoGame.SceneSettting
                 }
 
                 SetupFadeCamera();
+                SetupDialogCamera();
                 RestartSimulatorThenPlace(scene);
             });
         }
@@ -230,6 +231,31 @@ namespace WrightFliyer.OutoGame.SceneSettting
             }
 
             Fade.instance.SetCamera(origin.Camera);
+        }
+
+        protected virtual void SetupDialogCamera()
+        {
+            DialogManager manager = DialogManager.instance != null ? DialogManager.instance : dialogManager;
+            if (manager == null || manager.DialogCanvas == null)
+            {
+                Debug.LogWarning("[SceneSetuper] DialogCanvasがありません。");
+                return;
+            }
+
+            if (XROriginProvider.instance == null)
+            {
+                Debug.LogWarning("[SceneSetuper] XROriginProviderがありません。");
+                return;
+            }
+
+            var origin = XROriginProvider.instance.Origin;
+            if (origin == null || origin.Camera == null)
+            {
+                Debug.LogWarning("[SceneSetuper] XR Originのカメラが見つかりません。");
+                return;
+            }
+
+            manager.DialogCanvas.worldCamera = origin.Camera;
         }
 
         void RestartXRInteractionSimulator()
