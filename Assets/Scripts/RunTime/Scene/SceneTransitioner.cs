@@ -3,6 +3,7 @@ using UnityEngine.SceneManagement;
 using Cysharp.Threading.Tasks;
 using Unity.XR.CoreUtils;
 using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Inputs;
 using WrightFliyer.OutoGame;
 using UnityEngine.InputSystem;
 
