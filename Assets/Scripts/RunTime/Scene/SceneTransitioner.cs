@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Cysharp.Threading.Tasks;
+using Unity.XR.CoreUtils;
+using UnityEngine.XR.Interaction.Toolkit;
 using WrightFliyer.OutoGame;
 using UnityEngine.InputSystem;
 
@@ -44,6 +46,11 @@ public class SceneTransitioner : SingletonMonoBehaviour<SceneTransitioner>
             return;
         }
 
+        if (previous.IsValid() && previous.isLoaded && !IsPersistentScene(previous))
+        {
+            await ReleaseSceneInteraction(previous);
+        }
+
         AsyncOperation loadOp = SceneManager.LoadSceneAsync(nextName, LoadSceneMode.Additive);
         if (loadOp == null)
         {
@@ -73,6 +80,50 @@ public class SceneTransitioner : SingletonMonoBehaviour<SceneTransitioner>
         }
 
         await Fade.instance.FadeInAsync();
+    }
+
+    static async UniTask ReleaseSceneInteraction(Scene scene)
+    {
+        GameObject[] roots = scene.GetRootGameObjects();
+        for (int i = 0; i < roots.Length; i++)
+        {
+            XROrigin[] origins = roots[i].GetComponentsInChildren<XROrigin>(true);
+            for (int j = 0; j < origins.Length; j++)
+            {
+                if (origins[j] != null)
+                {
+                    origins[j].gameObject.SetActive(false);
+                }
+            }
+        }
+
+        await UniTask.Yield(PlayerLoopTiming.LastPostLateUpdate);
+        await UniTask.Yield(PlayerLoopTiming.Update);
+
+        roots = scene.GetRootGameObjects();
+        for (int i = 0; i < roots.Length; i++)
+        {
+            XROrigin[] origins = roots[i].GetComponentsInChildren<XROrigin>(true);
+            for (int j = 0; j < origins.Length; j++)
+            {
+                if (origins[j] != null)
+                {
+                    Object.Destroy(origins[j].gameObject);
+                }
+            }
+
+            XRInteractionManager[] managers = roots[i].GetComponentsInChildren<XRInteractionManager>(true);
+            for (int j = 0; j < managers.Length; j++)
+            {
+                if (managers[j] != null)
+                {
+                    Object.Destroy(managers[j].gameObject);
+                }
+            }
+        }
+
+        await UniTask.Yield(PlayerLoopTiming.LastPostLateUpdate);
+        await UniTask.Yield(PlayerLoopTiming.Update);
     }
 
     static bool IsPersistentScene(Scene scene)

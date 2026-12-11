@@ -12,7 +12,6 @@ public static class TriggerActions
             return;
         var originPos = floatInfomation._originPos;
         var obj = UnityEngine.Object.Instantiate(target, originPos, target.transform.rotation);
-        Transform targetTransform = obj.transform;
         float elapsed = 0f;
         var speed = floatInfomation._speed;
         var aplitude = floatInfomation._amplitude;
@@ -22,13 +21,13 @@ public static class TriggerActions
             while (!isTriggered())
             {
                 token.ThrowIfCancellationRequested();
-                if (target == null)
+                if (obj == null)
                     return;
 
                 elapsed += Time.deltaTime;
                 Vector3 next = originPos;
                 next.y += Mathf.Sin(elapsed * speed) * aplitude;
-                targetTransform.position = next;
+                obj.transform.position = next;
                 await UniTask.Yield(PlayerLoopTiming.Update, token);
             }
 
@@ -44,7 +43,7 @@ public static class TriggerActions
                 }
                 else
                 {
-                    targetTransform.position = originPos;
+                    obj.transform.position = originPos;
                 }
             }
         }

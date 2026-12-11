@@ -48,7 +48,6 @@ public static class XRSession
     {
         if (IsSessionScene(scene))
         {
-            ActivateSceneOrigin();
             return;
         }
 
@@ -58,7 +57,6 @@ public static class XRSession
 
     static void EnsureLoaded()
     {
-        ActivateSceneOrigin();
         EnsureFallRescue();
 
         if (ShouldLoadSimulator())
@@ -94,25 +92,6 @@ public static class XRSession
         }
 
         return null;
-    }
-
-    static void ActivateSceneOrigin()
-    {
-        var origins = UnityEngine.Object.FindObjectsByType<XROrigin>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-        for (int i = 0; i < origins.Length; i++)
-        {
-            XROrigin origin = origins[i];
-            if (origin == null)
-            {
-                continue;
-            }
-
-            bool keep = IsGameplayOrigin(origin) && origin.gameObject.scene == _gameplayScene;
-            if (origin.gameObject.activeSelf != keep)
-            {
-                origin.gameObject.SetActive(keep);
-            }
-        }
     }
 
     static bool IsGameplayOrigin(XROrigin origin)
@@ -180,7 +159,6 @@ public static class XRSession
             return;
         }
 
-        ActivateSceneOrigin();
         EnsureFallRescue();
         if (_ready.Count == 0)
         {
@@ -227,8 +205,6 @@ public static class XRSession
 
     static void RemoveOutsiders()
     {
-        ActivateSceneOrigin();
-
         var simulators = UnityEngine.Object.FindObjectsByType<XRInteractionSimulator>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         XRInteractionSimulator keeper = null;
         if (ShouldLoadSimulator())
