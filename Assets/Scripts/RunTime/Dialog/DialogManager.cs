@@ -1,5 +1,6 @@
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using TMPro;
 using System;
 namespace WrightFliyer.OutoGame.Dialog
@@ -93,7 +94,22 @@ namespace WrightFliyer.OutoGame.Dialog
         /// </summary>
         public void SetupDialogAppearInScene()
         {
-            CurrentDialogAppear = GameObject.FindAnyObjectByType<DialogAppear>();
+            SetupDialogAppearInScene(SceneManager.GetActiveScene());
+        }
+
+        public void SetupDialogAppearInScene(Scene scene)
+        {
+            CurrentDialogAppear = null;
+            DialogAppear[] appears = FindObjectsByType<DialogAppear>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            for (int i = 0; i < appears.Length; i++)
+            {
+                if (appears[i] != null && appears[i].gameObject.scene == scene)
+                {
+                    CurrentDialogAppear = appears[i];
+                    break;
+                }
+            }
+
             if (CurrentDialogAppear == null)
             {
                 Debug.LogWarning("シーン内にDialogAppearがありません。");

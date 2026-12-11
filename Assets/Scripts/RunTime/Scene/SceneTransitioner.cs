@@ -34,29 +34,51 @@ public class SceneTransitioner : SingletonMonoBehaviour<SceneTransitioner>
     }
     public async UniTask TransitionAsync(SceneNames sceneName)
     {
-        // フェードアウト（画面暗くする）
         await Fade.instance.FadeOutAsync();
 
-        // シーンの非同期ロード開始（Singleモード）
-        var loadOp = SceneManager.LoadSceneAsync(sceneName.ToString(), LoadSceneMode.Single);
-        loadOp.allowSceneActivation = false;
-
-        // シーンロード進捗を監視（90%で止まるUnity仕様に注意）
-        while (loadOp.progress < 0.9f)
+        Scene previous = SceneManager.GetActiveScene();
+        string nextName = sceneName.ToString();
+        if (previous.name == nextName)
         {
-            await UniTask.Yield(PlayerLoopTiming.Update);
+            await Fade.instance.FadeInAsync();
+            return;
         }
 
-        // アクティベーションOK
-        loadOp.allowSceneActivation = true;
+        AsyncOperation loadOp = SceneManager.LoadSceneAsync(nextName, LoadSceneMode.Additive);
+        if (loadOp == null)
+        {
+            Debug.LogWarning($"[SceneTransitioner] {nextName} を読み込めません。");
+            await Fade.instance.FadeInAsync();
+            return;
+        }
 
-        // 完全にロードされるまで待つ
         while (!loadOp.isDone)
         {
             await UniTask.Yield(PlayerLoopTiming.Update);
         }
 
-        // フェードイン（画面明るくする）
+        Scene next = SceneManager.GetSceneByName(nextName);
+        if (next.IsValid() && next.isLoaded)
+        {
+            SceneManager.SetActiveScene(next);
+        }
+
+        if (previous.IsValid() && previous.isLoaded && !IsPersistentScene(previous))
+        {
+            AsyncOperation unloadOp = SceneManager.UnloadSceneAsync(previous);
+            while (unloadOp != null && !unloadOp.isDone)
+            {
+                await UniTask.Yield(PlayerLoopTiming.Update);
+            }
+        }
+
         await Fade.instance.FadeInAsync();
+    }
+
+    static bool IsPersistentScene(Scene scene)
+    {
+        return XRSession.IsSessionScene(scene)
+            || AudioSceneLoader.IsAudioScene(scene)
+            || EffectSceneLoader.IsEffectScene(scene);
     }
 }
