@@ -51,6 +51,11 @@ public class SceneTransitioner : SingletonMonoBehaviour<SceneTransitioner>
             await ReleaseSceneInteraction(previous);
         }
 
+        if (TryGetPersistentScene(out Scene holder))
+        {
+            SceneManager.SetActiveScene(holder);
+        }
+
         AsyncOperation loadOp = SceneManager.LoadSceneAsync(nextName, LoadSceneMode.Additive);
         if (loadOp == null)
         {
@@ -67,6 +72,7 @@ public class SceneTransitioner : SingletonMonoBehaviour<SceneTransitioner>
         Scene next = SceneManager.GetSceneByName(nextName);
         if (next.IsValid() && next.isLoaded)
         {
+            KeepInteractionManager(previous, next);
             SceneManager.SetActiveScene(next);
         }
 
@@ -79,6 +85,7 @@ public class SceneTransitioner : SingletonMonoBehaviour<SceneTransitioner>
             }
         }
 
+        await ShowControllers(next);
         await Fade.instance.FadeInAsync();
     }
 
@@ -124,6 +131,89 @@ public class SceneTransitioner : SingletonMonoBehaviour<SceneTransitioner>
 
         await UniTask.Yield(PlayerLoopTiming.LastPostLateUpdate);
         await UniTask.Yield(PlayerLoopTiming.Update);
+    }
+
+    static bool TryGetPersistentScene(out Scene scene)
+    {
+        int count = SceneManager.sceneCount;
+        for (int i = 0; i < count; i++)
+        {
+            Scene loaded = SceneManager.GetSceneAt(i);
+            if (loaded.isLoaded && IsPersistentScene(loaded))
+            {
+                scene = loaded;
+                return true;
+            }
+        }
+
+        scene = default;
+        return false;
+    }
+
+    static void KeepInteractionManager(Scene previous, Scene next)
+    {
+        XRInteractionManager[] managers = Object.FindObjectsByType<XRInteractionManager>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        for (int i = 0; i < managers.Length; i++)
+        {
+            XRInteractionManager manager = managers[i];
+            if (manager == null)
+            {
+                continue;
+            }
+
+            Scene managerScene = manager.gameObject.scene;
+            if (managerScene == next || managerScene.name == "DontDestroyOnLoad" || IsPersistentScene(managerScene))
+            {
+                continue;
+            }
+
+            if (previous.IsValid() && managerScene != previous)
+            {
+                continue;
+            }
+
+            if (manager.transform.parent != null)
+            {
+                manager.transform.SetParent(null);
+            }
+
+            SceneManager.MoveGameObjectToScene(manager.gameObject, next);
+        }
+    }
+
+    static async UniTask ShowControllers(Scene scene)
+    {
+        await UniTask.Yield(PlayerLoopTiming.Update);
+        if (!scene.IsValid() || !scene.isLoaded)
+        {
+            return;
+        }
+
+        GameObject[] roots = scene.GetRootGameObjects();
+        for (int i = 0; i < roots.Length; i++)
+        {
+            XRInputModalityManager[] modalities = roots[i].GetComponentsInChildren<XRInputModalityManager>(true);
+            for (int j = 0; j < modalities.Length; j++)
+            {
+                XRInputModalityManager modality = modalities[j];
+                if (modality == null)
+                {
+                    continue;
+                }
+
+                modality.enabled = false;
+                modality.enabled = true;
+                if (modality.leftController != null)
+                {
+                    modality.leftController.SetActive(true);
+                }
+
+                if (modality.rightController != null)
+                {
+                    modality.rightController.SetActive(true);
+                }
+            }
+        }
     }
 
     static bool IsPersistentScene(Scene scene)
