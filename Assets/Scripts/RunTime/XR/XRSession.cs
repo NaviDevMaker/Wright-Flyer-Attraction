@@ -162,7 +162,11 @@ public static class XRSession
 
     static bool ShouldLoadSimulator()
     {
+#if !UNITY_EDITOR
+        return false;
+#else
         return XROriginSetup.instance != null && XROriginSetup.instance.LoadSimulator;
+#endif
     }
 
     static bool IsSessionReady()

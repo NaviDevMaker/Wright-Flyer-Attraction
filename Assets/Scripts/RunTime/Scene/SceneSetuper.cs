@@ -55,12 +55,11 @@ namespace WrightFliyer.OutoGame.SceneSettting
         /// <summary>
         /// DialogManagerやEventManagerなどシーン内の各種マネージャーをセットアップ
         /// </summary>
-        protected virtual void SetupManagers()
+        protected virtual void SetupManagers(Scene scene)
         {
             Debug.Log("マネージャーをセットアップします");
-            SetupDialogManager();
-            SetUpEventManager();
-          
+            SetupDialogManager(scene);
+            SetUpEventManager(scene);
         }
 
         /// <summary>
@@ -95,7 +94,7 @@ namespace WrightFliyer.OutoGame.SceneSettting
                 return;
             }
 
-            SetupManagers();
+            SetupManagers(scene);
             PrepareActiveScene(scene);
             PlaySceneBgm(scene);
         }
@@ -203,11 +202,11 @@ namespace WrightFliyer.OutoGame.SceneSettting
         /// <summary>
         /// DialogManagerやDialogAppearのセットアップ
         /// </summary>
-        protected virtual void SetupDialogManager()
+        protected virtual void SetupDialogManager(Scene scene)
         {
             if (dialogManager != null)
             {
-                DialogManager.instance.SetupDialogAppearInScene();
+                DialogManager.instance.SetupDialogAppearInScene(scene);
             }
             else
             {
@@ -260,6 +259,7 @@ namespace WrightFliyer.OutoGame.SceneSettting
 
         void RestartXRInteractionSimulator()
         {
+#if UNITY_EDITOR
             var simulator = XRInteractionSimulator.instance;
             if (simulator == null)
             {
@@ -269,14 +269,14 @@ namespace WrightFliyer.OutoGame.SceneSettting
             var simulatorObject = simulator.gameObject;
             simulatorObject.SetActive(false);
             simulatorObject.SetActive(true);
+#endif
         }
 
-        protected virtual void SetUpEventManager()
+        protected virtual void SetUpEventManager(Scene scene)
         {
-            // EventManagerのセットアップ
             if (eventManager != null)
             {
-                eventManager.Initialize();
+                eventManager.Initialize(scene);
             }
             else
             {
