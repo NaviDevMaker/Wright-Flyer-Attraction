@@ -384,7 +384,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
-  - {fileID: 1589175156}
+  - {fileID: 245309120}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &107860469
@@ -399,8 +399,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9d772462187a5c8408b00b288234b8a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WrightFliyer.InGame.LastFlight.LastFlightBrotherMannager
-  _wilburController: {fileID: 1769696591}
-  _oliverController: {fileID: 1324219508}
+  _wilburController: {fileID: 1324219510}
+  _oliverController: {fileID: 1769696593}
 --- !u!1 &245309115
 GameObject:
   m_ObjectHideFlags: 0
@@ -506,13 +506,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 245309115}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0.47462568, y: 0.05118777, z: -1.4444224}
-  m_LocalScale: {x: 0.26828527, y: 0.26828533, z: 0.26828527}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1.69, y: 0, z: 0}
+  m_LocalScale: {x: 1.7899998, y: 1.7899998, z: 1.7899998}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1616160291}
-  m_Father: {fileID: 1334708087}
+  m_Father: {fileID: 107860468}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &584601766
 GameObject:
@@ -1739,7 +1739,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: c6398a50505f45c4b88c9222c2a48af1, type: 3}
   m_PrefabInstance: {fileID: 1416217695}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1324219508
+--- !u!114 &1324219510
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1748,14 +1748,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1324219506}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f45b33e571b359444a4ba9def596c83c, type: 3}
+  m_Script: {fileID: 11500000, guid: d33e7db5bd9fe4b4eaf7e42d365ab958, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WrightFliyer.InGame.LastFlight.OliverController
-  _walkParameter: IsWalking
+  m_EditorClassIdentifier: Assembly-CSharp::WrightFliyer.InGame.LastFlight.WilburController
   _happinessState: Happiness
   _thinkState: Think
-  _moveSpeed: 1.2
-  _stopDistance: 1.5
 --- !u!1001 &1334708086
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1842,7 +1839,7 @@ PrefabInstance:
       addedObject: {fileID: 1514784059}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 307db084bfa7937408f9b587ebf91148, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 245309120}
+      addedObject: {fileID: 1589175156}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 307db084bfa7937408f9b587ebf91148, type: 3}
 --- !u!4 &1334708087 stripped
@@ -1954,31 +1951,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c6398a50505f45c4b88c9222c2a48af1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 2.5722904
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c6398a50505f45c4b88c9222c2a48af1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.524
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c6398a50505f45c4b88c9222c2a48af1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 1.4859995
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c6398a50505f45c4b88c9222c2a48af1, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.6953961
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c6398a50505f45c4b88c9222c2a48af1, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: 0.7186267
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c6398a50505f45c4b88c9222c2a48af1, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c6398a50505f45c4b88c9222c2a48af1, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c6398a50505f45c4b88c9222c2a48af1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -2278,7 +2275,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c6398a50505f45c4b88c9222c2a48af1, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1324219508}
+      addedObject: {fileID: 1324219510}
   m_SourcePrefab: {fileID: 100100000, guid: c6398a50505f45c4b88c9222c2a48af1, type: 3}
 --- !u!1001 &1424213971
 PrefabInstance:
@@ -2661,13 +2658,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1589175151}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.9100001, y: 0, z: 0}
-  m_LocalScale: {x: 1.79, y: 1.79, z: 1.79}
+  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 0.4746256, y: 0.05118777, z: -0.69652086}
+  m_LocalScale: {x: 0.26828527, y: 0.26828533, z: 0.26828527}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1007964644}
-  m_Father: {fileID: 107860468}
+  m_Father: {fileID: 1334708087}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1601291042
 GameObject:
@@ -2746,35 +2743,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b98f81e80e82a3142afec49aa78ac841, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 5.360001
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b98f81e80e82a3142afec49aa78ac841, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.524
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b98f81e80e82a3142afec49aa78ac841, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.486
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b98f81e80e82a3142afec49aa78ac841, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.6953961
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b98f81e80e82a3142afec49aa78ac841, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.7186267
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b98f81e80e82a3142afec49aa78ac841, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b98f81e80e82a3142afec49aa78ac841, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b98f81e80e82a3142afec49aa78ac841, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 91.88202
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b98f81e80e82a3142afec49aa78ac841, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
@@ -3070,7 +3067,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b98f81e80e82a3142afec49aa78ac841, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1769696591}
+      addedObject: {fileID: 1769696593}
   m_SourcePrefab: {fileID: 100100000, guid: b98f81e80e82a3142afec49aa78ac841, type: 3}
 --- !u!1 &1646567819
 GameObject:
@@ -3194,7 +3191,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b98f81e80e82a3142afec49aa78ac841, type: 3}
   m_PrefabInstance: {fileID: 1623665718}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1769696591
+--- !u!114 &1769696593
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3203,11 +3200,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 1769696589}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d33e7db5bd9fe4b4eaf7e42d365ab958, type: 3}
+  m_Script: {fileID: 11500000, guid: f45b33e571b359444a4ba9def596c83c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WrightFliyer.InGame.LastFlight.WilburController
+  m_EditorClassIdentifier: Assembly-CSharp::WrightFliyer.InGame.LastFlight.OliverController
+  _walkParameter: IsWalking
   _happinessState: Happiness
   _thinkState: Think
+  _moveSpeed: 1.2
+  _stopDistance: 1.5
 --- !u!1 &1928115371
 GameObject:
   m_ObjectHideFlags: 0

@@ -998,7 +998,7 @@ MonoBehaviour:
   - <SceneNames>k__BackingField: 0
     <StartPos>k__BackingField: {x: 0, y: 0, z: -11.5}
     <IsSetuped>k__BackingField: 1
-  _loadSimulator: 0
+  _loadSimulator: 1
 --- !u!1001 &116512372
 PrefabInstance:
   m_ObjectHideFlags: 0
