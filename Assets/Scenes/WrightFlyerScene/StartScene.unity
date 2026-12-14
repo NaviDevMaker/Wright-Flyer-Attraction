@@ -2708,7 +2708,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WrightFliyer.OutoGame.Dialog.DialogAppear
   dialogDataListByStep:
-  - {fileID: 11400000, guid: b5a3f242c18e8aa40b56f516a74fecb8, type: 2}
+  - {fileID: 11400000, guid: f0975d1e8d66dc1409678ae85ec69ba7, type: 2}
   _dialogObject: {fileID: 497286026}
   _dialogText: {fileID: 411419358}
   _nameText: {fileID: 456347762}
