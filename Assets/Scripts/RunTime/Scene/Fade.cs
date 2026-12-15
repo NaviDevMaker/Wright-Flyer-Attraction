@@ -86,6 +86,12 @@ public class Fade : SingletonMonoBehaviour<Fade>
         if (duration < 0)
             duration = defaultDuration;
 
+        if (color == Color.white)
+        { 
+            var canvas = fadeCanvasGroup.GetComponent<Canvas>();
+            var lastSceneDis = 0.3f;
+            canvas.planeDistance = lastSceneDis;
+        }
         ApplyFadeColor(color);
         if (fadeCanvasGroup != null)
             fadeCanvasGroup.blocksRaycasts = true;

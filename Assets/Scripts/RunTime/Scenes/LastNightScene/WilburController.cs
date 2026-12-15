@@ -31,7 +31,8 @@ namespace WrightFliyer.InGame.LastNight
                 player,
                 _moveSpeed,
                 _stopDistance,
-                destroyCancellationToken);
+                destroyCancellationToken,
+                isRealGround: false);
             await LastNightMotion.PlayAndWaitAsync(Animator, _tapShoulderState, destroyCancellationToken);
         }
     }

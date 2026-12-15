@@ -786,12 +786,16 @@ PrefabInstance:
       value: Desert
       objectReference: {fileID: 0}
     - target: {fileID: 5566557231621871848, guid: adcfc556334403f4b80a46d2a6a82b22, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 24
+      objectReference: {fileID: 0}
+    - target: {fileID: 5566557231621871848, guid: adcfc556334403f4b80a46d2a6a82b22, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.14382
       objectReference: {fileID: 0}
     - target: {fileID: 5566557231621871848, guid: adcfc556334403f4b80a46d2a6a82b22, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -4
+      value: -3.35
       objectReference: {fileID: 0}
     - target: {fileID: 5566557231621871848, guid: adcfc556334403f4b80a46d2a6a82b22, type: 3}
       propertyPath: m_LocalPosition.z
@@ -823,6 +827,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5566557231621871848, guid: adcfc556334403f4b80a46d2a6a82b22, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5566557231621871848, guid: adcfc556334403f4b80a46d2a6a82b22, type: 3}
+      propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -1036,7 +1044,7 @@ MonoBehaviour:
   - <SceneNames>k__BackingField: 7
     <StartPos>k__BackingField: {x: 0, y: 0, z: 3.1}
     <IsSetuped>k__BackingField: 1
-  _loadSimulator: 1
+  _loadSimulator: 0
 --- !u!1 &789512363
 GameObject:
   m_ObjectHideFlags: 0
@@ -3620,7 +3628,7 @@ Transform:
   m_GameObject: {fileID: 2126787185}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.24, y: 3.13, z: 8.43}
+  m_LocalPosition: {x: -2.24, y: 2.7, z: 8.43}
   m_LocalScale: {x: 1.39, y: 1.39, z: 1.39}
   m_ConstrainProportionsScale: 1
   m_Children:

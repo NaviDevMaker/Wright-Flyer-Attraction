@@ -181,10 +181,10 @@ public class EscapeState : StateBase<CrashBrotherController>
     static void SetPositionOnGround(Transform ownerTransform, Vector3 position)
     {
         Vector3 origin = position + Vector3.up * GroundRayOriginHeight;
-        if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, GroundRayDistance, LayerUtiliys.GetMask.Ground))
-        {
-            position.y = hit.point.y;
-        }
+        //if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, GroundRayDistance, LayerUtiliys.GetMask.Ground))
+        //{
+        //    position.y = hit.point.y;
+        //}
 
         ownerTransform.position = position;
     }

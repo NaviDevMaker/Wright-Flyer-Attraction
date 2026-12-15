@@ -19,7 +19,8 @@ namespace WrightFliyer.InGame.LastNight
                 player,
                 _moveSpeed,
                 _stopDistance,
-                destroyCancellationToken);
+                destroyCancellationToken,
+                isRealGround:false);
         }
 
         public UniTask PlaySurpriseAsync()

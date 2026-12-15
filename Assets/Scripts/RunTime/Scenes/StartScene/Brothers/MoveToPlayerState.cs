@@ -112,7 +112,7 @@ public class MoveToPlayerState : StateBase<BrotherController>
     {
         var duration = _owner.RotateDuration;
         var start = _owner.transform.rotation;
-        var targetRot = Quaternion.LookRotation(_owner.Target.forward);
+        var targetRot = Quaternion.LookRotation(Vector3.forward);
         var elapsed = 0f;
         while (elapsed < duration)
         {

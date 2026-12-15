@@ -250,7 +250,8 @@ public class ControllerMotion
         Transform player,
         float moveSpeed,
         float stopDistance,
-        CancellationToken token)
+        CancellationToken token,
+        bool isRealGround = true)
     {
         if (self == null || player == null)
         {
@@ -281,14 +282,14 @@ public class ControllerMotion
                 FaceHorizontal(self, stopPoint);
                 if (remaining <= 0.01f || moveSpeed <= 0f)
                 {
-                    PlaceOnGround(self, stopPoint);
+                    PlaceOnGround(self, stopPoint, isRealGround);
                     break;
                 }
 
                 float travel = Mathf.Min(moveSpeed * Time.deltaTime, remaining);
                 Vector3 next = self.position + toStop / remaining * travel;
                 next.y = self.position.y;
-                PlaceOnGround(self, next);
+                PlaceOnGround(self, next, isRealGround);
                 await UniTask.Yield(PlayerLoopTiming.Update, token);
             }
         }
@@ -362,14 +363,17 @@ public class ControllerMotion
         self.rotation = Quaternion.LookRotation(direction, Vector3.up);
     }
 
-    static void PlaceOnGround(Transform self, Vector3 position)
+    static void PlaceOnGround(Transform self, Vector3 position,bool isRealGround)
     {
         Vector3 origin = position + Vector3.up * GroundRayOriginHeight;
-        if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, GroundRayDistance, LayerUtiliys.GetMask.Ground))
+        if (isRealGround)
         {
-            position.y = hit.point.y;
-        }
-
+            if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, GroundRayDistance, LayerUtiliys.GetMask.Ground))
+            {
+                position.y = hit.point.y;
+            }
+        }     
+        else position.y = self.position.y;
         self.position = position;
     }
 }

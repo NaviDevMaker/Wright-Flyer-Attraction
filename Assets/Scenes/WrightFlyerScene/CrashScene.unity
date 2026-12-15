@@ -287,7 +287,7 @@ MonoBehaviour:
   - <SceneNames>k__BackingField: 0
     <StartPos>k__BackingField: {x: 0, y: 0, z: -11.5}
     <IsSetuped>k__BackingField: 1
-  _loadSimulator: 1
+  _loadSimulator: 0
 --- !u!1001 &308415752
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -798,7 +798,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5566557231621871848, guid: adcfc556334403f4b80a46d2a6a82b22, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3
+      value: -2.49
       objectReference: {fileID: 0}
     - target: {fileID: 5566557231621871848, guid: adcfc556334403f4b80a46d2a6a82b22, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1003,7 +1003,7 @@ Transform:
   m_GameObject: {fileID: 584095031}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.79, y: -0.46, z: 0}
+  m_LocalPosition: {x: 4.79, y: 0.15, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1447,7 +1447,7 @@ Transform:
   m_GameObject: {fileID: 768681874}
   serializedVersion: 2
   m_LocalRotation: {x: 0.000000038309523, y: 0.7071067, z: -0.00000003830953, w: 0.7071068}
-  m_LocalPosition: {x: 2.153552, y: 0.0000012977007, z: 15.288997}
+  m_LocalPosition: {x: 2.153552, y: 0.65, z: 15.288997}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2588,7 +2588,7 @@ Transform:
   m_GameObject: {fileID: 1219442186}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 11.65}
+  m_LocalPosition: {x: 0, y: 0.28, z: 11.65}
   m_LocalScale: {x: 2.79, y: 2.79, z: 2.79}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -3203,7 +3203,7 @@ Transform:
   m_GameObject: {fileID: 1795784575}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.153552, y: 0.0000012977007, z: 15.288997}
+  m_LocalPosition: {x: 2.153552, y: 0.65, z: 15.288997}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

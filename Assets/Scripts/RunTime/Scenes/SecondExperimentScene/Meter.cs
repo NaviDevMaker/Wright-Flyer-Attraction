@@ -127,7 +127,7 @@ public class Meter : MonoBehaviour
         _isPlayingWind = true;
         var set = new PlayEffectSet
         {
-            Position = _fan.transform.position + Vector3.up * 1.0f
+            Position = _fan.transform.position + Vector3.up * 1.5f
                         + Vector3.right * 1.0f,
             Scale = new Vector3(1f, 1.5f, 1f),
             Index = GetInstanceID(),
